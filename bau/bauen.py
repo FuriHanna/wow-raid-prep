@@ -166,7 +166,7 @@ def boss_karte(b):
       {kopf}
       {extra}
       <div class="oben">
-        <div><p class="block-t">So läuft es (Blick von oben, drei Schritte in Schleife)</p>{bild}</div>
+        <div><p class="block-t">{bildtitel}</p>{bild}</div>
         <div><p class="block-t">Du siehst das, du tust das</p><div class="sehen">{sehen}</div></div>
       </div>
       <div><p class="block-t">Dein Job</p>{rollen}</div>
@@ -174,6 +174,7 @@ def boss_karte(b):
       <details class="mehr"><summary>Ablauf im Detail und was noch offen ist</summary>{detail}</details>
     </div>
   </article>""".format(id=b["id"], nr=b["nr"], name=b["name"], ort=b["ort"], farbe=farbe, stufe=stufe,
+                       bildtitel=b.get("bildtitel", "So läuft es (Blick von oben, drei Schritte in Schleife)"),
                        video=VIDEO % b["t"], zeit=b["zeit"], kopf=kopf, kurz=b["kurz"],
                        extra=extra, bild=bild(b["id"]), sehen=sehen, rollen=rollen_block(b),
                        klassen=klassen_block(b), detail=b["detail"])

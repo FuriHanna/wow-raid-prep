@@ -301,7 +301,7 @@ BOSSE = [
     },
     {
         "id": "battalion", "nr": 6, "name": "Time-Lost Battalion", "ort": "Osten · Verdant Labyrinth · Boss 2", "t": 1761, "zeit": "29:21",
-        "stufe": "mittel", "bild": "battalion",
+        "stufe": "mittel", "bild": "battalion", "bildtitel": "So läuft es (Lebensbalken der drei Bosse, drei Schritte in Schleife)",
         "kurz": "Drei Bosse, die sich abwechseln: Dämonenjäger Vaelorian, Riese Basaltus und Astraea. Jeder hat rund 820.000 bis 880.000 Leben. Wer gerade nicht dran ist, ist immun.",
         "merk": [
             ("wechsel", "Erst auf 35 % drücken, DANN wechseln.", "Fällt ein Boss auf rund 45 %, wird der nächste aktiv. Trotzdem bleiben alle auf dem alten, bis er bei 35 % immun wird."),
