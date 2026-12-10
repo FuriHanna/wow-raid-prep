@@ -1,0 +1,48 @@
+/* Bandalar: Treants laufen ein und sterben */
+.b-tr{animation:btr var(--dur,12s) infinite ease-out}
+@keyframes btr{0%{transform:translate(0,0);opacity:0}3%{opacity:1}22%,34%{transform:translate(var(--dx),var(--dy));opacity:1}40%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+/* Gloomlurker */
+.g-nebel{animation:gnebel var(--dur,12s) infinite}
+@keyframes gnebel{0%,3%{opacity:0}14%,94%{opacity:.9}100%{opacity:0}}
+.g-horror{animation:ghorror var(--dur,14s) infinite}
+@keyframes ghorror{0%,33%{opacity:0}37%,62%{opacity:1}68%,100%{opacity:0}}
+/* Ancient of Decay */
+.d-inf{animation:dinf var(--dur,14s) infinite ease-in-out}
+@keyframes dinf{0%,4%{transform:translate(0,0)}15%,26%{transform:translate(var(--dx),var(--dy))}34%,100%{transform:translate(0,0)}}
+.d-ring{animation:dring var(--dur,14s) infinite}
+@keyframes dring{0%,2%{opacity:0}5%,21%{opacity:1}25%,100%{opacity:0}}
+.d-p1{animation:dp1 var(--dur,14s) infinite}
+@keyframes dp1{0%,20%{opacity:0}25%,95%{opacity:1}100%{opacity:0}}
+.d-raid{animation:draid var(--dur,14s) infinite ease-in-out}
+@keyframes draid{0%,38%{transform:translate(0,0)}52%,95%{transform:translate(-58px,72px)}100%{transform:translate(0,0)}}
+.d-p2{animation:dp2 var(--dur,14s) infinite}
+@keyframes dp2{0%,52%{opacity:0}58%,95%{opacity:1}100%{opacity:0}}
+.d-p3{animation:dp3 var(--dur,14s) infinite}
+@keyframes dp3{0%,70%{opacity:0}78%,95%{opacity:1}100%{opacity:0}}
+/* Gharalis */
+.k-boss{animation:kboss var(--dur,14s) infinite ease-in-out}
+@keyframes kboss{0%,3%{transform:translate(0,0)}11%{transform:translate(58px,58px)}21%{transform:translate(0,116px)}31%,100%{transform:translate(-58px,58px)}}
+.k-p1{animation:kp1 var(--dur,14s) infinite}.k-p2{animation:kp2 var(--dur,14s) infinite}.k-p3{animation:kp3 var(--dur,14s) infinite}
+@keyframes kp1{0%{opacity:0}4%,94%{opacity:.75}100%{opacity:0}}
+@keyframes kp2{0%,12%{opacity:0}16%,94%{opacity:.75}100%{opacity:0}}
+@keyframes kp3{0%,22%{opacity:0}26%,94%{opacity:.75}100%{opacity:0}}
+.k-geist{animation:kgeist var(--dur,14s) infinite}
+@keyframes kgeist{0%,67%{opacity:0;transform:translateY(10px)}72%,95%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+/* Kathris */
+.q-klon{animation:qklon var(--dur,14s) infinite}
+@keyframes qklon{0%,60%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}
+.q-lauf{animation:qlauf var(--dur,14s) infinite linear}
+@keyframes qlauf{0%,62%{transform:translate(0,0);opacity:0}67%{transform:translate(0,0);opacity:1}86%{transform:translate(var(--dx),var(--dy));opacity:1}90%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.q-bumm{animation:qbumm var(--dur,14s) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes qbumm{0%,83%{opacity:0;transform:scale(.4)}87%{opacity:.6;transform:scale(1)}92%,100%{opacity:0;transform:scale(1.2)}}
+/* Anara */
+.a-mark{animation:amark var(--dur,14s) infinite ease-in-out}
+@keyframes amark{0%,4%{transform:translate(0,0)}18%,30%{transform:translate(var(--dx),var(--dy))}44%,94%{transform:translate(calc(var(--dx) + 14px),calc(var(--dy) + 4px))}100%{transform:translate(0,0)}}
+.a-ring{animation:aring var(--dur,14s) infinite}
+@keyframes aring{0%,2%{opacity:0}5%,24%{opacity:1}28%,100%{opacity:0}}
+.a-liegt{animation:aliegt var(--dur,14s) infinite}
+@keyframes aliegt{0%,24%{opacity:0}29%,94%{opacity:1}100%{opacity:0}}
+.a-rueck{animation:arueck var(--dur,14s) infinite ease-in-out}
+@keyframes arueck{0%,36%{transform:translate(0,0)}52%,94%{transform:translate(-34px,12px)}100%{transform:translate(0,0)}}
+.a-fall{animation:afall var(--dur,14s) infinite}
+@keyframes afall{0%,68%{opacity:0;transform:translateY(-26px)}76%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}

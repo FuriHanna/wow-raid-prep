@@ -1,0 +1,61 @@
+/* Weg-Karte */
+.wk text{font:800 10px system-ui,sans-serif;fill:#08110e;text-anchor:middle;dominant-baseline:central}
+.wl text{font:600 10.5px system-ui,sans-serif;fill:#c9d6cf}
+.wl text.fett{font-weight:800;fill:#fff}
+.wh text{font:800 8.5px system-ui,sans-serif;letter-spacing:.08em}
+.w-lauf{animation:wlauf var(--dur,15s) infinite ease-in-out}
+@keyframes wlauf{0%,4%{transform:translate(0,0)}12%{transform:translate(0,-45px)}22%{transform:translate(0,-85px)}32%,50%{transform:translate(0,-125px)}64%,68%{transform:translate(0,0)}78%,96%{transform:translate(56px,0)}100%{transform:translate(0,0)}}
+/* Perlen */
+.pt{font:800 8px system-ui,sans-serif;fill:#08110e;text-anchor:middle;dominant-baseline:central}
+.p-pet{animation:ppet var(--dur,15s) infinite ease-in-out}
+@keyframes ppet{0%,3%{transform:translate(0,0)}11%{transform:translate(var(--ax),var(--ay))}27%,96%{transform:translate(var(--bx),var(--by))}100%{transform:translate(0,0)}}
+.p-fisch{animation:pfisch var(--dur,15s) infinite ease-in-out}
+@keyframes pfisch{0%,11%{transform:translate(0,0)}31%,96%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(0,0)}}
+.p-trag{animation:ptrag var(--dur,15s) infinite ease-in-out}
+@keyframes ptrag{0%,34%{transform:translate(0,0)}47%{transform:translate(var(--px),var(--py))}62%,96%{transform:translate(var(--sx),var(--sy))}100%{transform:translate(0,0)}}
+.p-hand{animation:phand var(--dur,15s) infinite}
+@keyframes phand{0%,46%{opacity:0}48%,96%{opacity:1}100%{opacity:0}}
+.p-wasser{animation:pwasser var(--dur,15s) infinite}
+@keyframes pwasser{0%,46%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}
+.p-kroko{animation:pkroko var(--dur,15s) infinite}
+@keyframes pkroko{0%,67%{opacity:0}73%,96%{opacity:1}100%{opacity:0}}
+/* Weg-Karte Zusatz */
+.wl text.wz,.wl tspan.wz{font-weight:600;fill:#8fa69b;font-size:9.5px}
+.wa{font:700 9.5px system-ui,sans-serif;fill:#f0c060}
+/* Sylvestris */
+.y-greif{animation:ygreif var(--dur,15s) infinite ease-in-out}
+@keyframes ygreif{0%,30%{transform:translate(46px,-96px);opacity:.45}37%,97%{transform:translate(0,0);opacity:1}100%{transform:translate(46px,-96px);opacity:.45}}
+.y-t2{animation:yt2 var(--dur,15s) infinite}
+@keyframes yt2{0%,36%{opacity:0}39%,97%{opacity:1}100%{opacity:0}}
+.y-schild{animation:yschild var(--dur,15s) infinite}
+@keyframes yschild{0%,35%{opacity:0}38%,64%{opacity:1}68%,100%{opacity:0}}
+.y-ziel1{animation:yziel1 var(--dur,15s) infinite}
+@keyframes yziel1{0%,2%{opacity:0}4%,32%{opacity:1}35%,100%{opacity:0}}
+.y-ziel2{animation:yziel2 var(--dur,15s) infinite}
+@keyframes yziel2{0%,37%{opacity:0}40%,97%{opacity:1}100%{opacity:0}}
+.y-boss{animation:yboss var(--dur,15s) infinite ease-in-out}
+@keyframes yboss{0%,67%{transform:translate(0,0)}75%,97%{transform:translate(82px,64px)}100%{transform:translate(0,0)}}
+.y-sprung{animation:ysprung var(--dur,15s) infinite}
+@keyframes ysprung{0%,45%{opacity:0}48%,58%{opacity:1}61%,100%{opacity:0}}
+.y-fluch{animation:yfluch var(--dur,15s) infinite}
+@keyframes yfluch{0%,74%{opacity:0}77%,97%{opacity:1}100%{opacity:0}}
+/* Battalion */
+.t-b1,.t-b2,.t-b3{transform-box:fill-box;transform-origin:left center}
+.t-b1{animation:tb1 var(--dur,18s) infinite linear}
+@keyframes tb1{0%,2%{transform:scaleX(1)}14%{transform:scaleX(.45)}22%,68%{transform:scaleX(.35)}78%,98%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.t-b2{animation:tb2 var(--dur,18s) infinite linear}
+@keyframes tb2{0%,14%{transform:scaleX(1)}32%{transform:scaleX(.45)}40%,78%{transform:scaleX(.35)}88%,98%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.t-b3{animation:tb3 var(--dur,18s) infinite linear}
+@keyframes tb3{0%,36%{transform:scaleX(1)}56%{transform:scaleX(.45)}64%,88%{transform:scaleX(.35)}97%,98%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.t-r2{animation:tr2 var(--dur,18s) infinite}
+@keyframes tr2{0%,13%{opacity:.3}15%,100%{opacity:1}}
+.t-r3{animation:tr3 var(--dur,18s) infinite}
+@keyframes tr3{0%,35%{opacity:.3}37%,100%{opacity:1}}
+.t-i1{animation:ti1 var(--dur,18s) infinite}
+@keyframes ti1{0%,22%{opacity:0}24%,55%{opacity:1}57%,100%{opacity:0}}
+.t-i2{animation:ti2 var(--dur,18s) infinite}
+@keyframes ti2{0%,40%{opacity:0}42%,77%{opacity:1}79%,100%{opacity:0}}
+.t-i3{animation:ti3 var(--dur,18s) infinite}
+@keyframes ti3{0%,64%{opacity:0}66%,87%{opacity:1}89%,100%{opacity:0}}
+.t-z1{fill:#ff6b5e;animation:tz1 var(--dur,18s) infinite}
+@keyframes tz1{0%,56%{opacity:0}58%,67%{opacity:1}69%,100%{opacity:0}}

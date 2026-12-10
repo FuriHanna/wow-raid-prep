@@ -1,0 +1,34 @@
+<figure class="bild" style="margin:0;--dur:15s" aria-label="Ablauf Sylvestris Dusksong: Erst fliegt der Greif und alle greifen Sylvestris an. Landet der Greif, wechseln alle auf den Greif. Am Ende sitzt Sylvestris auf dem Greif und beide werden zusammen bekämpft.">
+  <svg viewBox="0 0 360 230" role="img">
+    <rect width="360" height="230" fill="#1b2619"/>
+    <rect x="8" y="8" width="344" height="214" rx="16" fill="#27361f" stroke="#445c36" stroke-width="2"/>
+    <!-- Raid verteilt -->
+    <use href="#t-nah" x="150" y="112"/><use href="#t-schurke" x="210" y="112"/>
+    <use href="#t-fern" x="90" y="150"/><use href="#t-fern" x="140" y="176"/><use href="#t-fern" x="196" y="186"/>
+    <use href="#t-heil" x="60" y="196"/><use href="#t-heil" x="250" y="200"/><use href="#t-heil" x="112" y="204"/>
+    <text class="lbl" x="18" y="24">10 Meter Abstand zueinander</text>
+    <!-- Greif -->
+    <g class="y-greif">
+      <circle cx="262" cy="136" r="15" fill="#8fa3bd" stroke="#e6efe9" stroke-width="2"/>
+      <text class="lblh" x="262" y="137" text-anchor="middle" dominant-baseline="central" style="font-size:8px;fill:#08110e">GREIF</text>
+    </g>
+    <use href="#t-tank" x="292" y="118" class="y-t2"/>
+    <!-- Boss -->
+    <circle class="y-schild" cx="180" cy="72" r="24" fill="#5aa7ff" fill-opacity=".18" stroke="#5aa7ff" stroke-width="2.5"/>
+    <text class="lblh y-schild" x="150" y="76" text-anchor="end" style="fill:#9fd0ff">99 % Schutz</text>
+    <use href="#t-tank" x="180" y="40" class="y-t1"/>
+    <g class="y-boss"><use href="#t-boss" x="180" y="72"/></g>
+    <!-- Ziel -->
+    <g class="y-ziel1" fill="none" stroke="#f0c060" stroke-width="2.5"><circle cx="180" cy="72" r="22"/><path d="M180,42 v10 M180,92 v10 M150,72 h10 M200,72 h10"/></g>
+    <g class="y-ziel2" fill="none" stroke="#f0c060" stroke-width="2.5"><circle cx="262" cy="136" r="22"/><path d="M262,106 v10 M262,156 v10 M232,136 h10 M282,136 h10"/></g>
+    <!-- Sprung -->
+    <path class="y-sprung" d="M250,144 Q170,130 96,148" fill="none" stroke="#ff6b5e" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <!-- Fluch -->
+    <g class="y-fluch"><circle class="puls" cx="140" cy="176" r="14" fill="none" stroke="#c9a6ff" stroke-width="2.5"/><text class="lblh" x="140" y="158" text-anchor="middle" style="fill:#c9a6ff">Fluch</text></g>
+  </svg>
+  <div class="schritte hoch">
+    <p class="s1"><b>1</b>Der Greif fliegt. Alle greifen Sylvestris an. Charged Shot trifft den Tank hart.</p>
+    <p class="s2"><b>2</b>Der Greif landet: Sylvestris nimmt 99 % weniger Schaden. Alle wechseln auf den Greif. Er springt Spieler an, also Abstand halten.</p>
+    <p class="s3"><b>3</b>Sylvestris steigt auf den Greif: beide zusammen bekämpfen. Den Fluch Ruination in 10 Sekunden entfernen.</p>
+  </div>
+</figure>
