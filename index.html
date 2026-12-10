@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyjal Summit: Raid-Prep 20er</title>
+<meta name="description" content="Taktik für Hyjal Summit in WoW Forever: Bosse, Aufstellung, Aufgaben je Rolle.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#0b1512; --bg2:#101d19; --karte:#14241f; --karte2:#1a2e28; --linie:#27433a;
+  --text:#e6efe9; --leise:#9db3a8; --gruen:#5fd39a; --gold:#f0c060; --rot:#ff6b5e;
+  --tank:#5aa7ff; --heil:#63d68b; --nah:#ff7a6b; --fern:#f2b34c; --add:#b08a5a; --boss:#c0392b;
+  --lila:#a06be0; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#17332a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gruen)}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",serif;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.kopf{padding:36px 0 18px}
+.kopf .ober{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+.kopf h1{font-size:clamp(34px,7vw,60px);margin:6px 0 10px}
+.kopf p{color:var(--leise);max-width:62ch;margin:0}
+.fakten{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.fakten li{background:var(--karte);border:1px solid var(--linie);border-radius:999px;padding:6px 12px;font-size:14px}
+.fakten b{color:var(--gold)}
+
+nav.leiste{position:sticky;top:0;z-index:20;background:rgba(11,21,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
+nav.leiste .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.leiste a{flex:none;text-decoration:none;color:var(--text);font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--linie);background:var(--karte)}
+nav.leiste a.haupt{border-color:var(--gold);color:var(--gold)}
+nav.leiste a:hover{background:var(--karte2)}
+
+section{padding:26px 0}
+section>h2{font-size:28px;margin-bottom:6px}
+.unter{color:var(--leise);margin:0 0 16px}
+
+/* Rollenwahl */
+.rollen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+.rollen span{color:var(--leise);font-size:14px}
+.rollen button{font:inherit;font-size:14px;font-weight:700;color:var(--text);background:var(--karte);border:1px solid var(--linie);border-radius:999px;padding:7px 13px;cursor:pointer}
+.rollen button[aria-pressed="true"]{background:var(--gold);color:#221a05;border-color:var(--gold)}
+
+/* Route */
+.route{display:grid;gap:10px}
+.stufe{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.knoten{flex:1 1 150px;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text)}
+.knoten small{display:block;color:var(--leise);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.knoten b{font-family:Georgia,serif;font-size:17px}
+.knoten em{display:block;font-style:normal;color:var(--leise);font-size:13px;margin-top:2px}
+.knoten.pflicht{border-color:var(--gold)}
+.knoten.wahl{border-color:var(--gruen);background:linear-gradient(180deg,#183229,var(--karte))}
+.pfeil{color:var(--leise);text-align:center;font-size:13px}
+
+/* Kill-Balken */
+h3.zwischen{font-size:20px;margin:26px 0 4px}
+.kills{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:12px 14px;display:grid;gap:5px}
+.kgruppe{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--leise);margin-top:6px}
+.kz{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.kz i{display:block;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--f) var(--w),rgba(255,255,255,.05) var(--w))}
+.kz b{text-align:right;font-variant-numeric:tabular-nums}
+.lesart{margin:12px 0 0;border-left:4px solid var(--gold);padding:8px 14px;background:rgba(240,192,96,.07);border-radius:0 10px 10px 0}
+/* Regeln */
+.regeln{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:0;margin:0;list-style:none;counter-reset:r}
+.regeln li{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:50px 14px 14px 14px;position:relative;counter-increment:r}
+.regeln li::before{content:counter(r);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#221a05;font-weight:800;display:grid;place-items:center}
+.regeln b{display:block}
+.regeln span{color:var(--leise);font-size:14px}
+
+/* Bosskarte */
+.boss{background:var(--karte);border:1px solid var(--linie);border-radius:18px;margin:18px 0;overflow:hidden}
+.boss>header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;padding:18px 20px 12px;border-bottom:1px solid var(--linie);background:linear-gradient(180deg,#1b3129,var(--karte))}
+.boss .nr{font-family:Georgia,serif;font-size:15px;color:#221a05;background:var(--gold);border-radius:8px;padding:2px 9px;font-weight:700}
+.boss h3{font-size:26px}
+.boss .ort{color:var(--leise);font-size:14px}
+.boss .video{margin-left:auto;font-size:14px;font-weight:600;white-space:nowrap}
+.boss .inhalt{padding:16px 20px 20px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.boss .inhalt.zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kurz{font-size:17px;margin:0}
+.toetet{border-left:4px solid var(--rot);background:rgba(255,107,94,.08);border-radius:0 10px 10px 0;padding:10px 14px}
+.toetet h4,.ablauf h4,.job h4{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.toetet h4{color:var(--rot)}
+.toetet p{margin:0}
+.ablauf h4{color:var(--gruen)}
+.ablauf ol{margin:0;padding-left:20px}
+.ablauf li{margin:4px 0}
+.unsicher{color:var(--leise);font-size:14px;margin:0}
+.unsicher::before{content:"Offen: ";color:var(--gold);font-weight:700}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+@media(min-width:860px){.boss .inhalt.zwei>.bild{position:sticky;top:62px}}
+.job{border:1px solid var(--linie);border-radius:10px;padding:10px 12px;background:var(--bg2);transition:opacity .2s,border-color .2s}
+.job p{margin:0;font-size:14.5px}
+.job.tank h4{color:var(--tank)} .job.heil h4{color:var(--heil)} .job.nah h4{color:var(--nah)} .job.fern h4{color:var(--fern)} .job.schurke h4{color:var(--gold)}
+.job.schurke{border-color:rgba(240,192,96,.5)}
+body[data-rolle="tank"] .job:not(.tank),body[data-rolle="heil"] .job:not(.heil),
+body[data-rolle="fern"] .job:not(.fern),body[data-rolle="nah"] .job:not(.nah):not(.schurke),
+body[data-rolle="schurke"] .job:not(.schurke):not(.nah){opacity:.32}
+body[data-rolle="tank"] .job.tank,body[data-rolle="heil"] .job.heil,body[data-rolle="fern"] .job.fern,
+body[data-rolle="nah"] .job.nah,body[data-rolle="schurke"] .job.schurke{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+
+/* Schaubild */
+.bild{background:var(--bg2);border:1px solid var(--linie);border-radius:12px;overflow:hidden;align-self:start}
+.bild svg{display:block;width:100%;height:auto}
+.schritte{position:relative;min-height:64px;border-top:1px solid var(--linie);background:#0d1915}
+.schritte p{position:absolute;inset:0;margin:0;padding:10px 14px;font-size:14.5px;opacity:0;display:flex;gap:10px;align-items:center}
+.schritte p b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gruen);color:#06261a;display:grid;place-items:center;font-size:13px}
+.s1{animation:s1 var(--dur,12s) infinite} .s2{animation:s2 var(--dur,12s) infinite} .s3{animation:s3 var(--dur,12s) infinite}
+@keyframes s1{0%,1%{opacity:0}4%,30%{opacity:1}33%,100%{opacity:0}}
+@keyframes s2{0%,34%{opacity:0}37%,63%{opacity:1}66%,100%{opacity:0}}
+@keyframes s3{0%,67%{opacity:0}70%,96%{opacity:1}99%,100%{opacity:0}}
+.tok text{font:700 9px system-ui,sans-serif;fill:#08110e;text-anchor:middle;dominant-baseline:central}
+.lbl{font:600 9px system-ui,sans-serif;fill:#9db3a8}
+.lblh{font:700 10px system-ui,sans-serif;fill:#e6efe9}
+.geh{animation:geh var(--dur,12s) infinite ease-in-out}
+/* geh: in Schritt 2 hinaus, in Schritt 3 zurück */
+@keyframes geh{0%,34%{transform:translate(0,0)}46%,66%{transform:translate(var(--dx),var(--dy))}80%,100%{transform:translate(0,0)}}
+.ring2{animation:ring2 var(--dur,12s) infinite}
+@keyframes ring2{0%,33%{opacity:0}36%,66%{opacity:1}70%,100%{opacity:0}}
+.puls{animation:puls 1.1s infinite ease-in-out;transform-box:fill-box;transform-origin:center}
+@keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--leise)}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Kurzkarten */
+.kurzkarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.kk{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:14px 16px}
+.kk header{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.kk h3{font-size:19px}
+.kk .ort{color:var(--leise);font-size:13px}
+.kk a.video{margin-left:auto;font-size:13px;font-weight:600}
+.kk ul{margin:0;padding-left:18px}
+.kk li{margin:4px 0;font-size:14.5px}
+.kk li b{color:var(--gold);font-weight:600}
+h2.fluegel{font-size:20px;margin:22px 0 10px;color:var(--gold)}
+
+/* Verbrauchsgüter */
+.leiste-gut{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:900px){.leiste-gut{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.leiste-gut .gut{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:4px;position:relative}
+.leiste-gut .gut i{font-style:normal;font-size:11px;font-weight:800;color:#221a05;background:var(--gold);width:20px;height:20px;border-radius:6px;display:grid;place-items:center}
+.leiste-gut .gut b{font-size:14px;line-height:1.2}
+.leiste-gut .gut span{font-size:12.5px;color:var(--leise);line-height:1.35;flex:1}
+.leiste-gut .gut em{font-style:normal;align-self:flex-start}
+table.gut{width:100%;min-width:560px;border-collapse:collapse;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+table.gut th,table.gut td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--linie);vertical-align:top}
+table.gut th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--leise);background:var(--bg2)}
+table.gut tr:last-child td{border-bottom:0}
+.sicher{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.sicher.ja{background:rgba(95,211,154,.18);color:var(--gruen)}
+.sicher.wohl{background:rgba(240,192,96,.18);color:var(--gold)}
+.sicher.offen{background:rgba(255,107,94,.16);color:var(--rot)}
+.tabwrap{overflow-x:auto;border-radius:var(--radius)}
+
+footer{padding:26px 0 60px;color:var(--leise);font-size:14px;border-top:1px solid var(--linie);margin-top:20px}
+footer ul{padding-left:18px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .schritte{min-height:0}.schritte p{position:static;opacity:1}
+}
+@media(max-width:520px){.boss>header{padding:14px 14px 10px}.boss .inhalt{padding:14px}.boss h3{font-size:22px}.boss .video{margin-left:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="t-tank" class="tok"><circle r="9" fill="#5aa7ff" stroke="#08110e" stroke-width="1.5"/><text>T</text></g>
+    <g id="t-heil" class="tok"><circle r="8" fill="#63d68b" stroke="#08110e" stroke-width="1.5"/><text>H</text></g>
+    <g id="t-nah" class="tok"><circle r="8" fill="#ff7a6b" stroke="#08110e" stroke-width="1.5"/><text>N</text></g>
+    <g id="t-fern" class="tok"><circle r="8" fill="#f2b34c" stroke="#08110e" stroke-width="1.5"/><text>F</text></g>
+    <g id="t-schurke" class="tok"><circle r="8.5" fill="#ff7a6b" stroke="#f0c060" stroke-width="2.5"/><text>S</text></g>
+    <g id="t-add"><circle r="5.5" fill="#b08a5a" stroke="#08110e" stroke-width="1.2"/></g>
+    <g id="t-boss" class="tok"><circle r="16" fill="#c0392b" stroke="#ffd7a0" stroke-width="2"/><text style="font-size:10px;fill:#fff">BOSS</text></g>
+    <g id="t-geist" class="tok"><circle r="7" fill="#e8ecff" fill-opacity=".85" stroke="#a06be0" stroke-width="1.5"/></g>
+    <path id="stern" d="M0,-9 2.6,-2.8 9,-2.8 3.8,1.4 5.6,8 0,4.2 -5.6,8 -3.8,1.4 -9,-2.8 -2.6,-2.8Z"/>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <div class="wrap">
+    <div class="ober">WoW Forever · 20er Raid · Stand 10.12.2026</div>
+    <h1>Hyjal Summit</h1>
+    <p>Raid-Prep für heute Abend: was uns tötet, wo wir stehen, wer was macht. Sechs Bosse ausführlich mit bewegtem Aufstellungsbild, der Rest als Kurzkarte.</p>
+    <ul class="fakten">
+      <li><b>13</b> Bosse</li>
+      <li><b>20</b> Spieler</li>
+      <li><b>1</b> Pflichtboss, dann <b>3</b> Flügel zur Wahl</li>
+      <li>Schlussteil erst nach allen drei Flügeln</li>
+      <li>Weltbuffs fallen beim Betreten weg</li>
+    </ul>
+    <div class="rollen" role="group" aria-label="Rolle hervorheben">
+      <span>Meine Rolle hervorheben:</span>
+      <button type="button" data-rolle="" aria-pressed="true">Alle</button>
+      <button type="button" data-rolle="tank" aria-pressed="false">Tank</button>
+      <button type="button" data-rolle="heil" aria-pressed="false">Heiler</button>
+      <button type="button" data-rolle="nah" aria-pressed="false">Nahkampf</button>
+      <button type="button" data-rolle="fern" aria-pressed="false">Fernkampf</button>
+      <button type="button" data-rolle="schurke" aria-pressed="false">Schurke</button>
+    </div>
+  </div>
+</header>
+
+<nav class="leiste" aria-label="Bosse">
+  <div class="wrap">
+    <a href="#weg">Weg</a>
+    <a href="#regeln">Regeln</a>
+    <a class="haupt" href="#bandalar">1 Bandalar</a>
+    <a class="haupt" href="#gloomlurker">2 Gloomlurker</a>
+    <a class="haupt" href="#gharalis">3 Gharalis</a>
+    <a class="haupt" href="#kathris">4 Kathris</a>
+    <a class="haupt" href="#decay">5 Ancient of Decay</a>
+    <a class="haupt" href="#anara">6 Anara</a>
+    <a href="#rest">Weitere Bosse</a>
+    <a href="#schurke">Schurken-Buffs</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="weg">
+  <h2>Der Weg durch den Raid</h2>
+  <p class="unter">Bandalar ist Pflicht, danach wählt der Raid den Flügel. Die meisten Gilden gehen zuerst nach Norden in den Undergrove, dann nach Osten. So geht auch diese Seite vor.</p>
+  <div class="route">
+    <div class="stufe">
+      <a class="knoten pflicht" href="#bandalar"><small>Pflicht · The Rootspire</small><b>1 Bandalar</b><em>direkt am Eingang</em></a>
+    </div>
+    <div class="pfeil">danach freie Wahl</div>
+    <div class="stufe">
+      <a class="knoten wahl" href="#gloomlurker"><small>Nord · The Undergrove · zuerst</small><b>Gloomlurker, Gharalis, Kathris</b><em>Sumpf und Untote</em></a>
+      <a class="knoten" href="#decay"><small>Ost · Verdant Labyrinth · danach</small><b>Ancient of Decay, Battalion, Sylvestris</b><em>Pilze und Zeitkrieger</em></a>
+      <a class="knoten" href="#anara"><small>Süd · Southern Peaks</small><b>Anara, Minderel, Stillwind</b><em>Schnee, am seltensten gelegt</em></a>
+    </div>
+    <div class="pfeil">alle drei Flügel fertig</div>
+    <div class="stufe">
+      <a class="knoten" href="#council"><small>Schluss · The Rootspire</small><b>Council of Thorns, Nythus, The Wild King</b><em>deutlich schwerer, 4 Tanks und 6 Heiler</em></a>
+    </div>
+  </div>
+
+  <h3 class="zwischen">Wo ist die Wand?</h3>
+  <p class="unter">So viele Gilden hatten den Boss am Morgen nach der Öffnung schon gelegt. Ein großer Sprung nach unten heißt: Hier bleiben viele hängen.</p>
+  <div class="kills" role="img" aria-label="Balken: Zahl der Gilden mit Kill je Boss, Stand 10.12.2026">
+    <div class="kz"><span>Bandalar</span><i style="--w:100%;--f:var(--gold)"></i><b>641</b></div>
+    <div class="kgruppe">Nord</div>
+    <div class="kz"><span>Gloomlurker</span><i style="--w:73%;--f:var(--gruen)"></i><b>468</b></div>
+    <div class="kz"><span>Gharalis</span><i style="--w:42.4%;--f:var(--gruen)"></i><b>272</b></div>
+    <div class="kz"><span>Kathris</span><i style="--w:21.1%;--f:var(--gruen)"></i><b>135</b></div>
+    <div class="kgruppe">Ost</div>
+    <div class="kz"><span>Ancient of Decay</span><i style="--w:44.6%;--f:var(--fern)"></i><b>286</b></div>
+    <div class="kz"><span>Battalion</span><i style="--w:20.4%;--f:var(--fern)"></i><b>131</b></div>
+    <div class="kz"><span>Sylvestris</span><i style="--w:14.4%;--f:var(--fern)"></i><b>92</b></div>
+    <div class="kgruppe">Süd</div>
+    <div class="kz"><span>Anara</span><i style="--w:9.8%;--f:var(--tank)"></i><b>63</b></div>
+    <div class="kz"><span>Minderel</span><i style="--w:6.4%;--f:var(--tank)"></i><b>41</b></div>
+    <div class="kz"><span>Stillwind</span><i style="--w:4.1%;--f:var(--tank)"></i><b>26</b></div>
+    <div class="kgruppe">Schluss</div>
+    <div class="kz"><span>Council</span><i style="--w:1.7%;--f:var(--rot)"></i><b>11</b></div>
+    <div class="kz"><span>Nythus</span><i style="--w:1.4%;--f:var(--rot)"></i><b>9</b></div>
+    <div class="kz"><span>The Wild King</span><i style="--w:0.6%;--f:var(--rot)"></i><b>4</b></div>
+  </div>
+  <p class="lesart"><b>Lesart:</b> Von 468 Gilden mit Gloomlurker-Kill hatten erst 135 auch Kathris gelegt. Sie ist heute unser Prüfstein. Der Süden ist der schwerste Einstieg, Anara legten nur 63 Gilden. Vorschlag für den ersten Abend: die drei Bosse im Norden, dann Ancient of Decay.</p>
+</section>
+
+<section id="regeln">
+  <h2>Fünf Regeln für jeden Boss</h2>
+  <p class="unter">Diese Muster kommen im ganzen Raid wieder.</p>
+  <ul class="regeln">
+    <li><b>Dispel nur mit Blick</b><span>Fast jeder Boss hat einen Debuff zum Entfernen. Bei manchen sofort, bei manchen erst, wenn der Spieler weg vom Raid steht. Steht bei jedem Boss dabei.</span></li>
+    <li><b>Debuff ablegen heißt: raus</b><span>Wer markiert ist, läuft aus der Gruppe. Wo er steht, bleibt meist eine Fläche liegen.</span></li>
+    <li><b>Gemeinsam umziehen</b><span>Wenn der Boden gefährlich wird, zieht der ganze Raid ein Stück in dieselbe Richtung, nie jeder für sich.</span></li>
+    <li><b>Böser Debuff auf dem Tank = Tankwechsel</b><span>Das gilt laut Video bei fast jedem Boss, auch wenn es nicht eigens dasteht.</span></li>
+    <li><b>Flächen bleiben liegen</b><span>Sterne, Pilze und Fallen verschwinden nicht. Platz sparen: am Rand ablegen, eng nebeneinander.</span></li>
+  </ul>
+  <ul class="legende" aria-label="Zeichen in den Schaubildern">
+    <li><i style="background:var(--boss)"></i>Boss</li>
+    <li><i style="background:var(--tank)"></i>T Tank</li>
+    <li><i style="background:var(--heil)"></i>H Heiler</li>
+    <li><i style="background:var(--nah)"></i>N Nahkampf</li>
+    <li><i style="background:var(--nah);box-shadow:0 0 0 2px var(--gold)"></i>S Schurke</li>
+    <li><i style="background:var(--fern)"></i>F Fernkampf</li>
+    <li><i style="background:var(--add)"></i>Add</li>
+  </ul>
+</section>
+
+<section id="bosse">
+  <h2>Sechs Bosse ausführlich</h2>
+  <p class="unter">Bandalar, der ganze Norden und der erste Boss im Osten und im Süden. Jedes Schaubild läuft in drei Schritten in Schleife, Blick von oben.</p>
+
+  <!-- ============ 1 BANDALAR ============ -->
+  <article class="boss" id="bandalar">
+    <header>
+      <span class="nr">1</span><h3>Bandalar</h3><span class="ort">Pflichtboss am Eingang</span>
+      <a class="video" href="https://youtu.be/itCVJvogAM0?t=81" target="_blank" rel="noopener">Im Video ab 01:21</a>
+    </header>
+    <div class="inhalt zwei">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="kurz">Einfacher Einstieg mit einem festen Takt von 60 Sekunden: Treants, Wurzeln, Blitz. Rund 1,9 Millionen Leben, saubere Kills dauern 3 bis 3,5 Minuten.</p>
+        <div class="toetet"><h4>Das tötet uns</h4><p><b>Heaven's Wrath:</b> Drei Spieler werden markiert, nach 5 bis 7 Sekunden explodiert es im Umkreis von 10 Metern. Zwei Explosionen übereinander sind fast sicher tödlich. Dazu <b>Thorns Aura:</b> Jeder Nahkampftreffer auf den Boss schickt Naturschaden zurück, in den Logs sind das 38 bis 44 % des gesamten Schadens am Raid.</p></div>
+        <div class="ablauf"><h4>Ablauf</h4>
+          <ol>
+            <li>Der Haupttank läuft zuerst hinein, zieht den Boss an den Nordrand der runden Plattform und dreht ihn nach außen. Alle anderen warten, bis er gedreht ist.</li>
+            <li><b>Force of Nature</b> nach rund 20 Sekunden, dann jede Minute: sechs bis sieben Treants laufen von außen herein. Der zweite Tank sammelt sie und stellt sie neben den Boss, alle töten sie mit Flächenschaden.</li>
+            <li><b>Entangling Roots</b> rund 25 Sekunden später auf etwa fünf Spieler: sofort dispellen (Magie).</li>
+            <li><b>Heaven's Wrath</b> danach auf drei Spieler: raus aus der Gruppe, jeder in eine andere Richtung.</li>
+            <li>Bei rund 10 % nur noch den Boss angreifen. Stirbt er, verschwinden alle Treants.</li>
+          </ol>
+        </div>
+        <p class="unsicher" id="bandalar-offen">Die Quellen zählen Wurzeln und Blitz verschieden (fünf und drei Spieler in zwei Quellen, je eine nennt nur den Tank oder einen Spieler). Manche Raids lassen Nahkämpfer wegen der Thorns Aura nur die Treants schlagen.</p>
+      </div>
+      <figure class="bild" style="margin:0;--dur:12s" aria-label="Aufstellung Bandalar: Boss am Rand, Treants auf den Boss, Spieler mit Heaven's Wrath laufen aus der Gruppe">
+        <svg viewBox="0 0 360 230" role="img">
+          <rect width="360" height="230" fill="#172a22"/>
+          <ellipse cx="180" cy="125" rx="165" ry="112" fill="#24382d" stroke="#3b5a49" stroke-width="2"/>
+          <path d="M180,62 L146,14 L214,14Z" fill="#ff6b5e" opacity=".18"/>
+          <text class="lbl" x="222" y="24">Frontal weg vom Raid</text>
+          <use href="#t-boss" x="180" y="62"/>
+          <use href="#t-tank" x="180" y="32"/>
+          <use href="#t-tank" x="214" y="72"/>
+          <use href="#t-nah" x="158" y="90"/>
+          <use href="#t-nah" x="180" y="97"/>
+          <!-- Treants -->
+          <g class="b-tr" style="--dx:168px;--dy:-128px"><use href="#t-add" x="40" y="200"/></g>
+          <g class="b-tr" style="--dx:-98px;--dy:-112px"><use href="#t-add" x="322" y="196"/></g>
+          <g class="b-tr" style="--dx:38px;--dy:-146px"><use href="#t-add" x="182" y="222"/></g>
+          <!-- Gruppe -->
+          <use href="#t-fern" x="155" y="168"/><use href="#t-heil" x="180" y="160"/><use href="#t-fern" x="205" y="168"/>
+          <use href="#t-heil" x="230" y="158"/><use href="#t-heil" x="150" y="190"/><use href="#t-fern" x="212" y="190"/>
+          <!-- Heaven's Wrath -->
+          <g class="geh" style="--dx:-78px;--dy:-22px"><circle class="ring2 puls" cx="130" cy="160" r="17" fill="none" stroke="#ffe36b" stroke-width="2.5"/><use href="#t-fern" x="130" y="160"/></g>
+          <g class="geh" style="--dx:92px;--dy:6px"><circle class="ring2 puls" cx="202" cy="90" r="17" fill="none" stroke="#ffe36b" stroke-width="2.5"/><use href="#t-schurke" x="202" y="90"/></g>
+          <g class="geh" style="--dx:70px;--dy:22px"><circle class="ring2 puls" cx="182" cy="190" r="17" fill="none" stroke="#ffe36b" stroke-width="2.5"/><use href="#t-fern" x="182" y="190"/></g>
+        </svg>
+        <div class="schritte">
+          <p class="s1"><b>1</b>Treants laufen ein. Der zweite Tank holt sie auf den Boss, alle cleaven mit.</p>
+          <p class="s2"><b>2</b>Heaven's Wrath: Die drei Markierten laufen sofort aus der Gruppe.</p>
+          <p class="s3"><b>3</b>Debuff weg, zurück auf Position. Wurzeln sofort dispellen.</p>
+        </div>
+      </figure>
+      <div class="jobs" style="grid-column:1/-1">
+        <div class="job tank"><h4>Tank</h4><p>Haupttank: Boss nach außen gedreht halten. Wild Slash trifft alle 20 Sekunden einen Kegel von 15 Metern vor ihm, dort steht nur der Tank. Zweiter Tank: jede Treant-Welle einsammeln und neben den Boss ziehen.</p></div>
+        <div class="job heil"><h4>Heiler</h4><p>Vier bis fünf Heiler. Wurzeln sofort dispellen, Markierte zuerst. Der Schaden auf den Haupttank ist hoch, das Mana wird bei langen Kills knapp.</p></div>
+        <div class="job nah"><h4>Nahkampf</h4><p>Seitlich oder hinter dem Boss. Treants cleaven, sobald sie neben ihm stehen. Mit Markierung raus.</p></div>
+        <div class="job fern"><h4>Fernkampf</h4><p>Über die Plattform verteilt, nie im Kegel. Treants zuerst mit Flächenschaden, dann Boss. Mit Markierung nach außen.</p></div>
+        <div class="job schurke"><h4>Schurke</h4><p>Blade Flurry auf die Treants am Boss. Bei Heaven's Wrath mit Sprint raus, weg von den anderen Markierten. Jeder Schlag auf den Boss kostet dich Leben: Verband bereithalten.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 2 GLOOMLURKER ============ -->
+  <article class="boss" id="gloomlurker">
+    <header>
+      <span class="nr">2</span><h3>Old Gloomlurker</h3><span class="ort">Nord · The Undergrove · Boss 1</span>
+      <a class="video" href="https://youtu.be/itCVJvogAM0?t=187" target="_blank" rel="noopener">Im Video ab 03:07</a>
+    </header>
+    <div class="inhalt zwei">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="kurz">Ein Kampf im Nebel. Niemand sieht weiter als knapp 30 Meter, und alle 44 Sekunden erscheint irgendwo ein Add, das dem ganzen Raid schadet, bis es stirbt. Rund 1,4 Millionen Leben, Kills in 2 bis 3,5 Minuten.</p>
+        <div class="toetet"><h4>Das tötet uns</h4><p><b>Ein Mist-Forgotten Horror, das zu lange lebt.</b> Es kanalisiert Writhing Agony auf alle. Steht es noch, wenn das nächste kommt, sind es zwei. Dazu <b>Gruesome Wail:</b> 1.874 Schaden auf alle im Umkreis von 30 Metern um den Boss, etwa alle 18 Sekunden.</p></div>
+        <div class="ablauf"><h4>Ablauf</h4>
+          <ol>
+            <li>Der Boss liegt im Wasser im Nebel. Bis zum Pull bleibt jeder aus dem Wasser, der Tank geht zuerst hinein.</li>
+            <li>Der Tank hält den Boss in der Mitte des Beckens und bewegt ihn nicht.</li>
+            <li><b>Beseech the Mists</b> (3 Sekunden Zauber, etwa alle 44 Sekunden): Ein Horror mit rund 75.000 Leben erscheint weit weg vom Boss. Wer es zuerst sieht, pingt und markiert es.</li>
+            <li>Alle Schadensverursacher laufen hin und töten es dort. Nie zum Boss ziehen: Im Nebel am Boss heilt <b>Renewing Fog</b> 10 % Leben pro Sekunde.</li>
+            <li><b>Mournful Blow</b> (etwa alle 40 Sekunden) stößt den Tank weg und löscht seine Bedrohung. Der zweite Tank übernimmt sofort an derselben Stelle.</li>
+          </ol>
+        </div>
+        <p class="unsicher">Zwei Spielweisen in den Kills: Alle laufen zu jedem Add und zurück (drei Kill-Videos), oder zwei feste Gruppen mit eigenen Heilern (Gilde im Video). Vorher festlegen. Eine Quelle warnt: Wer im Kampf das Wasser verlässt, setzt den Boss zurück. Eine Quelle nennt ein zweites großes Add (Foglurker) für den zweiten Tank, zwei andere kennen es nicht.</p>
+      </div>
+      <figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Old Gloomlurker: Boss fest in der Mitte, ein Add erscheint weit weg im Nebel, die Schadensverursacher laufen hin und zurück">
+        <svg viewBox="0 0 360 230" role="img">
+          <defs><mask id="nebel"><rect width="360" height="230" fill="#fff"/><circle cx="148" cy="116" r="84" fill="#000"/></mask></defs>
+          <rect width="360" height="230" fill="#22382c"/>
+          <ellipse cx="168" cy="120" rx="170" ry="92" fill="#1d4444" opacity=".8"/>
+          <rect class="g-nebel" width="360" height="230" fill="#050b09" mask="url(#nebel)"/>
+          <circle class="g-nebel" cx="148" cy="116" r="84" fill="none" stroke="#5fd39a" stroke-dasharray="4 5" stroke-width="1.5"/>
+          <text class="lbl g-nebel" x="70" y="222">Sicht: knapp 30 Meter</text>
+          <use href="#t-boss" x="140" y="104"/>
+          <use href="#t-tank" x="140" y="74"/>
+          <use href="#t-tank" x="106" y="96"/>
+          <use href="#t-heil" x="104" y="140"/><use href="#t-heil" x="150" y="150"/>
+          <!-- Horror -->
+          <g class="g-horror">
+            <circle class="puls" cx="304" cy="70" r="22" fill="none" stroke="#ffe36b" stroke-width="2"/>
+            <circle cx="304" cy="70" r="10" fill="#b08a5a" stroke="#08110e" stroke-width="1.5"/>
+            <text class="lblh" x="304" y="42" text-anchor="middle">Horror</text>
+          </g>
+          <!-- Läufer -->
+          <g class="geh" style="--dx:158px;--dy:-48px"><use href="#t-nah" x="120" y="126"/></g>
+          <g class="geh" style="--dx:136px;--dy:-38px"><use href="#t-schurke" x="150" y="130"/></g>
+          <g class="geh" style="--dx:112px;--dy:-62px"><use href="#t-nah" x="170" y="118"/></g>
+          <g class="geh" style="--dx:90px;--dy:-46px"><use href="#t-fern" x="196" y="158"/></g>
+          <g class="geh" style="--dx:76px;--dy:-34px"><use href="#t-fern" x="218" y="140"/></g>
+          <g class="geh" style="--dx:70px;--dy:-22px"><use href="#t-heil" x="204" y="176"/></g>
+        </svg>
+        <div class="schritte">
+          <p class="s1"><b>1</b>Nebel: Jeder sieht nur knapp 30 Meter weit. Der Boss bleibt fest in der Mitte.</p>
+          <p class="s2"><b>2</b>Ein Horror erscheint weit weg. Pingen, alle Schadensverursacher laufen hin.</p>
+          <p class="s3"><b>3</b>Horror tot, zurück zum Boss. Nie am Boss bekämpfen, dort heilt es sich.</p>
+        </div>
+      </figure>
+      <div class="jobs" style="grid-column:1/-1">
+        <div class="job tank"><h4>Tank</h4><p>Haupttank: Boss fest in der Beckenmitte. Zweiter Tank: steht bereit und spottet nach jedem Mournful Blow, danach zurücktauschen.</p></div>
+        <div class="job heil"><h4>Heiler</h4><p>Fünf Heiler empfohlen. Ein bis zwei bleiben beim Boss-Tank, der Rest läuft mit zum Add. Solange ein Horror lebt, ist der Schaden am höchsten.</p></div>
+        <div class="job nah"><h4>Nahkampf</h4><p>Beim Ping zum Add rennen, abbrennen, zurück zum Boss. Wer trödelt, hat zwei Adds.</p></div>
+        <div class="job fern"><h4>Fernkampf</h4><p>Mehr als 30 Meter vom Boss stehen, dann trifft Gruesome Wail nicht. Dem Ping folgen, sofort aufs Add. Jäger: Hunter's Mark aufs Add, damit es im Nebel sichtbar bleibt.</p></div>
+        <div class="job schurke"><h4>Schurke</h4><p>Sprint für den Weg zum ersten Add. Am Add kurz voll draufgehen, dann zurück. Cooldowns gehören auf den Boss.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 3 GHARALIS ============ -->
+  <article class="boss" id="gharalis">
+    <header>
+      <span class="nr">3</span><h3>Gharalis the Abyssal</h3><span class="ort">Nord · The Undergrove · Boss 2 · das Krokodil</span>
+      <a class="video" href="https://youtu.be/itCVJvogAM0?t=290" target="_blank" rel="noopener">Im Video ab 04:50</a>
+    </header>
+    <div class="inhalt zwei">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="kurz">Erst muss das Krokodil aus dem Wasser gelockt werden. Im Kampf zieht der Tank es im Kreis, und am Ende zählt ein Schadensfenster auf den Geist Kathris.</p>
+        <div class="toetet"><h4>Das tötet uns</h4><p><b>Boiling Scream:</b> Treffer auf alle plus 30 Sekunden Schaden über Zeit, nicht unterbrechbar, rund die Hälfte des gesamten Schadens. Dazu die <b>lila Säurepfützen</b> (843 bis 1.031 Naturschaden pro Sekunde) und vor dem Kampf <b>die Fische im Wasser</b>, die einen Tank in Sekunden töten.</p></div>
+        <div class="ablauf"><h4>Vorher: Krokodil rufen</h4>
+          <ol>
+            <li>Auf der Plattform stehen vier Ständer, auf einem liegt schon eine Perle. Die anderen drei Perlen liegen im Wasser rund um die Arena.</li>
+            <li>Fische nicht bekämpfen. Jäger-Pets ziehen sie weit weg, andere Spieler holen die Perlen.</li>
+            <li>Eine Perle hält etwa eine Minute. Also drei Trupps gleichzeitig losschicken, nicht nacheinander.</li>
+            <li>Schleichen ist unzuverlässig, die Fische sehen Verstohlene vermutlich.</li>
+          </ol>
+        </div>
+        <div class="ablauf"><h4>Ablauf im Kampf</h4>
+          <ol>
+            <li><b>Krokodil:</b> <b>Rotting Spit</b> legt etwa alle 17 Sekunden eine lila Pfütze. Der Tank zieht den Boss in einem langsamen Kreis weiter.</li>
+            <li><b>Boiling Scream</b> alle 19 bis 35 Sekunden: Heil-Cooldowns einteilen, der Schaden über Zeit lässt sich nicht entfernen.</li>
+            <li><b>Vicious Bite:</b> 9.841 Schaden auf den Tank plus Blutung. Nach jedem Biss spottet der andere Tank.</li>
+            <li><b>Reeking Miasma</b> (grüner Debuff, verlangsamt und schadet auch den Nachbarn): raus aus der Gruppe, ins Wasser, abwaschen, zurück. Blubbert das Wasser, sofort wieder raus.</li>
+            <li><b>Geist:</b> Bei 0 % steigt Kathris aus dem Krokodil und ist rund 30 Sekunden angreifbar. Der zweite Tank nimmt sie. Schaden auf sie bleibt erhalten.</li>
+            <li>Das Krokodil steht wieder auf, zweiter Durchgang. Sobald Kathris auf 40 % ist, flieht sie mit <b>Piercing Wail</b> (8 Sekunden Betäubung auf alle). Vorher alle voll heilen.</li>
+          </ol>
+        </div>
+        <p class="unsicher">Die meisten Raids brauchen zwei Geist-Fenster, im Schnitt fünf Versuche je Gilde. Wer Kathris im ersten Fenster auf 40 % bringt, spart den zweiten Durchgang: Dafür alle Cooldowns ins erste Fenster. Zwei Guides heben Tränke lieber für den zweiten Durchgang auf. Die Perlen beschreibt neben dem Video nur eine Quelle.</p>
+      </div>
+      <figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Gharalis: Boss wird im Kreis gezogen, Spieler mit grünem Debuff läuft ins Wasser, am Ende erscheint der Geist">
+        <svg viewBox="0 0 360 240" role="img">
+          <rect width="360" height="240" fill="#143444"/>
+          <circle cx="180" cy="120" r="104" fill="#2b3a36" stroke="#4a6158" stroke-width="2"/>
+          <g fill="#55706a" stroke="#0b1512"><rect x="104" y="44" width="14" height="14" rx="3"/><rect x="242" y="44" width="14" height="14" rx="3"/><rect x="104" y="182" width="14" height="14" rx="3"/><rect x="242" y="182" width="14" height="14" rx="3"/></g>
+          <g fill="#f4f7ff"><circle cx="111" cy="51" r="4"/><circle cx="249" cy="51" r="4"/><circle cx="111" cy="189" r="4"/><circle cx="249" cy="189" r="4"/></g>
+          <text class="lbl" x="8" y="18">Wasser</text><text class="lbl" x="8" y="232">weiß: Perlenständer</text>
+          <circle cx="180" cy="120" r="60" fill="none" stroke="#9db3a8" stroke-dasharray="3 6" opacity=".5"/>
+          <!-- Pfützen -->
+          <ellipse class="k-p1" cx="180" cy="44" rx="20" ry="12" fill="#a06be0" opacity="0"/>
+          <ellipse class="k-p2" cx="256" cy="120" rx="12" ry="20" fill="#a06be0" opacity="0"/>
+          <ellipse class="k-p3" cx="180" cy="196" rx="20" ry="12" fill="#a06be0" opacity="0"/>
+          <!-- Mitte -->
+          <use href="#t-heil" x="168" y="110"/><use href="#t-fern" x="192" y="110"/><use href="#t-heil" x="180" y="130"/><use href="#t-fern" x="160" y="130"/>
+          <g class="geh" style="--dx:118px;--dy:0px"><circle class="ring2 puls" cx="200" cy="130" r="15" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-fern" x="200" y="130"/></g>
+          <!-- Boss + Tank + Nahkampf wandern -->
+          <g class="k-boss">
+            <use href="#t-boss" x="180" y="62"/><use href="#t-tank" x="206" y="52"/>
+            <use href="#t-nah" x="158" y="74"/><use href="#t-schurke" x="166" y="90"/>
+          </g>
+          <g class="k-geist"><circle cx="122" cy="120" r="24" fill="#a06be0" opacity=".25"/><use href="#t-geist" x="122" y="96"/><text class="lblh" x="122" y="84" text-anchor="middle">Kathris</text></g>
+        </svg>
+        <div class="schritte">
+          <p class="s1"><b>1</b>Der Tank zieht das Krokodil im Kreis. Vor ihm bleiben lila Pfützen liegen.</p>
+          <p class="s2"><b>2</b>Grüner Debuff: ins Wasser laufen, abwaschen, zurück zur Gruppe.</p>
+          <p class="s3"><b>3</b>Krokodil bei 0 %: Geist Kathris erscheint. Alles zünden, Ziel 40 %.</p>
+        </div>
+      </figure>
+      <div class="jobs" style="grid-column:1/-1">
+        <div class="job tank"><h4>Tank</h4><p>Zwei Tanks. Krokodil im langsamen Kreis ziehen, nach jedem Vicious Bite spotten. Der zweite Tank fängt Kathris vor dem Kopf des gefallenen Krokodils ab.</p></div>
+        <div class="job heil"><h4>Heiler</h4><p>Vier bis fünf Heiler. Für jeden Boiling Scream einen Cooldown einteilen. Reeking Miasma lässt sich nicht dispellen. Vor Piercing Wail alle voll heilen.</p></div>
+        <div class="job nah"><h4>Nahkampf</h4><p>Hinter dem Krokodil mitlaufen, nie in die Pfützen. Mit Miasma weg von den anderen und kurz ins Wasser.</p></div>
+        <div class="job fern"><h4>Fernkampf</h4><p>In der Mitte stehen, dann sind die Wege kurz. Nicht versehentlich ins Wasser fallen. Jäger: Pets für die Fische beim Perlenholen.</p></div>
+        <div class="job schurke"><h4>Schurke</h4><p>Adrenaline Rush und Blade Flurry für den Geist, nicht fürs Krokodil. Perlen nicht im Schleichen holen, die Fische sehen dich. Großer Naturschutztrank gegen Miasma und Pfützen.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 4 KATHRIS ============ -->
+  <article class="boss" id="kathris">
+    <header>
+      <span class="nr">4</span><h3>Kathris the Haunted</h3><span class="ort">Nord · The Undergrove · Boss 3 · unser Prüfstein</span>
+      <a class="video" href="https://youtu.be/itCVJvogAM0?t=610" target="_blank" rel="noopener">Im Video ab 10:10</a>
+    </header>
+    <div class="inhalt zwei">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="kurz">Der Kampf startet mit Kathris bei 40 % Leben. Wenige Mechaniken, aber ein harter Schadenstest: Bei 30, 20 und 10 % kommt je eine Welle Seelenklone, und jede Welle ist größer.</p>
+        <div class="toetet"><h4>Das tötet uns</h4><p><b>Seelen, die den Boss erreichen:</b> Jede einzelne legt Malady auf den ganzen Raid (625 Schattenschaden pro Sekunde für 5 Sekunden, stapelnd). Daran starben in den Wipes die meisten. Und ein <b>verpasster Kick auf Shriek:</b> Der ganze Raid ist stumm und verflucht.</p></div>
+        <div class="ablauf"><h4>Ablauf</h4>
+          <ol>
+            <li>Der Tank hält Kathris auf dem kleinen Podest in der Raummitte. Vorher einen Sammelpunkt für die Seelen markieren, Fernkämpfer stehen dicht daneben.</li>
+            <li><b>Shriek</b> kommt alle 10 bis 15 Sekunden (2 Sekunden Zauber) und wird jedes Mal unterbrochen. Feste Reihenfolge mit drei bis fünf Unterbrechern.</li>
+            <li><b>Shrouding Bolt</b> auf dem Tank: Jeder Stapel verdoppelt den nächsten Treffer, Tankwechsel nach jedem Bolt. <b>Haunt</b> ist Schaden auf alle, Heil-Cooldowns einteilen.</li>
+            <li><b>Soul Tether</b> bei 30, 20 und 10 % (30 Sekunden): Wer zu nah am Boss steht, wird gefürchtet. Nahkämpfer stellen sich an den äußersten Rand der Trefferbox.</li>
+            <li><b>Soul Rip</b> markiert erst 5, dann 8, dann 10 bis 12 Spieler. <b>Nie dispellen.</b> Alle Markierten laufen zum Sammelpunkt und stehen locker nebeneinander. Dort entstehen ihr Klon (rund 34.000 Leben) und eine Pfütze, also gleich einen Schritt raus.</li>
+            <li>Alle töten die Seelen mit Flächenschaden, bevor sie beim Boss ankommen. Verlangsamen wirkt nicht, Betäuben laut Video und einem Guide schon.</li>
+            <li><b>Tortured Mind</b> trifft 7 bis 16 Spieler: sofort entfernen.</li>
+          </ol>
+        </div>
+        <p class="unsicher">Die dritte Welle bei 10 % ist die Wand. Zwei Wege aus den Kills, vorher festlegen: erst alle Seelen töten, dann den Boss (vier Kill-Videos, zwei Raids verloren beim Durchdrücken rund zehn Spieler), oder alle Cooldowns aufheben und den Boss in der Welle töten (Gilde im Video). Ob Tortured Mind Magie oder Fluch ist, sagen zwei Quellen verschieden: beides bereithalten.</p>
+        <div class="ablauf"><h4>Trash auf dem Weg</h4>
+          <ol>
+            <li>Humanoiden-Gruppen lassen sich mit Sap (mehrere Schurken) und Mind Soothe umgehen.</li>
+            <li>Vorsicht bei der letzten Gruppe: Nach dem Kill erscheint dort ein Vogel zum Hinausfliegen. Wer aufsteigt, zieht die ausgelassene Gruppe. Im Video blieb der Raid im Kampf hängen und musste die Instanz verlassen.</li>
+          </ol>
+        </div>
+      </div>
+      <figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Kathris: Nahkampf am Rand der Trefferbox, fünf Markierte laufen in dieselbe Richtung, ihre Klone werden gemeinsam getötet">
+        <svg viewBox="0 0 360 240" role="img">
+          <rect width="360" height="240" fill="#1d1a2b"/>
+          <rect x="8" y="8" width="344" height="224" rx="14" fill="#262238" stroke="#3d3760" stroke-width="2"/>
+          <circle cx="150" cy="72" r="27" fill="#ff6b5e" opacity=".14" stroke="#ff6b5e" stroke-dasharray="3 4"/>
+          <circle cx="150" cy="72" r="42" fill="none" stroke="#5fd39a" stroke-dasharray="2 5"/>
+          <text class="lbl" x="20" y="44">rot: Fear-Zone</text><text class="lbl" x="20" y="56">grün: hier stehen</text>
+          <use href="#t-boss" x="150" y="72"/>
+          <use href="#t-tank" x="150" y="30"/>
+          <use href="#t-nah" x="116" y="96"/><use href="#t-schurke" x="150" y="114"/>
+          <use href="#t-heil" x="90" y="170"/><use href="#t-heil" x="150" y="196"/><use href="#t-fern" x="120" y="186"/><use href="#t-heil" x="180" y="172"/>
+          <!-- Pfützen und Klone -->
+          <g class="q-klon">
+            <g fill="#a06be0" opacity=".35"><circle cx="262" cy="118" r="11"/><circle cx="290" cy="138" r="11"/><circle cx="268" cy="160" r="11"/><circle cx="298" cy="178" r="11"/><circle cx="300" cy="104" r="11"/></g>
+          </g>
+          <g class="q-lauf" style="--dx:-62px;--dy:-26px"><use href="#t-geist" x="262" y="118"/></g>
+          <g class="q-lauf" style="--dx:-78px;--dy:-36px"><use href="#t-geist" x="290" y="138"/></g>
+          <g class="q-lauf" style="--dx:-66px;--dy:-48px"><use href="#t-geist" x="268" y="160"/></g>
+          <g class="q-lauf" style="--dx:-82px;--dy:-58px"><use href="#t-geist" x="298" y="178"/></g>
+          <g class="q-lauf" style="--dx:-84px;--dy:-18px"><use href="#t-geist" x="300" y="104"/></g>
+          <circle class="q-bumm" cx="212" cy="112" r="34" fill="#ffe36b" opacity="0"/>
+          <!-- Markierte -->
+          <g class="geh" style="--dx:78px;--dy:22px"><circle class="ring2" cx="184" cy="96" r="13" fill="none" stroke="#c9a6ff" stroke-width="2.5"/><use href="#t-nah" x="184" y="96"/></g>
+          <g class="geh" style="--dx:86px;--dy:-22px"><circle class="ring2" cx="204" cy="160" r="13" fill="none" stroke="#c9a6ff" stroke-width="2.5"/><use href="#t-fern" x="204" y="160"/></g>
+          <g class="geh" style="--dx:92px;--dy:-30px"><circle class="ring2" cx="176" cy="190" r="13" fill="none" stroke="#c9a6ff" stroke-width="2.5"/><use href="#t-fern" x="176" y="190"/></g>
+          <g class="geh" style="--dx:88px;--dy:-28px"><circle class="ring2" cx="210" cy="206" r="13" fill="none" stroke="#c9a6ff" stroke-width="2.5"/><use href="#t-fern" x="210" y="206"/></g>
+          <g class="geh" style="--dx:70px;--dy:-78px"><circle class="ring2" cx="230" cy="182" r="13" fill="none" stroke="#c9a6ff" stroke-width="2.5"/><use href="#t-heil" x="230" y="182"/></g>
+        </svg>
+        <div class="schritte">
+          <p class="s1"><b>1</b>Soul Tether: Nahkämpfer an den grünen Ring, sonst Fear. Shriek jedes Mal kicken.</p>
+          <p class="s2"><b>2</b>Soul Rip: Die fünf Markierten laufen in dieselbe Ecke und stehen locker nebeneinander.</p>
+          <p class="s3"><b>3</b>Klone laufen zum Boss: betäuben, Flächenschaden, tot bevor sie ankommen.</p>
+        </div>
+      </figure>
+      <div class="jobs" style="grid-column:1/-1">
+        <div class="job tank"><h4>Tank</h4><p>Zwei Tanks, Wechsel nach jedem Shrouding Bolt. Boss fest auf dem Podest halten, damit der Sammelpunkt gleich bleibt. Der freie Tank hilft beim Sammeln der Seelen.</p></div>
+        <div class="job heil"><h4>Heiler</h4><p>Drei bis vier Heiler. Soul Rip nie dispellen, Tortured Mind sofort. Cooldowns für Haunt. Fear Ward und Tremor Totem gegen die Furcht.</p></div>
+        <div class="job nah"><h4>Nahkampf</h4><p>Kicks in fester Reihenfolge. Bei Soul Tether an den Rand der Trefferbox. Bei Seelen zum Sammelpunkt, betäuben, cleaven, zurück.</p></div>
+        <div class="job fern"><h4>Fernkampf</h4><p>Dicht am Sammelpunkt stehen. Flächenschaden auf die Seelen hat Vorrang vor dem Boss. Magier und Druiden: entfluchen.</p></div>
+        <div class="job schurke"><h4>Schurke</h4><p>Kick auf Shriek hat Vorrang vor allem. Blade Flurry und Kidney Shot auf die Seelen. Auf dem Weg: Sap auf die Humanoiden. Fast aller Schaden ist Schatten, ein Großer Schattenschutztrank hilft.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 5 ANCIENT OF DECAY ============ -->
+  <article class="boss" id="decay">
+    <header>
+      <span class="nr">5</span><h3>Ancient of Decay</h3><span class="ort">Ost · Verdant Labyrinth · Boss 1</span>
+      <a class="video" href="https://youtu.be/itCVJvogAM0?t=1606" target="_blank" rel="noopener">Im Video ab 26:46</a>
+    </header>
+    <div class="inhalt zwei">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="kurz">Ein Kampf um Platz und um Dispel-Disziplin. Jeder entfernte Debuff legt ein Pilzfeld, und wer hineinläuft, steckt sich an. Rund 2 Millionen Leben, saubere Kills etwa 3,5 Minuten.</p>
+        <div class="toetet"><h4>Das tötet uns</h4><p><b>Mycosis ohne Dispel:</b> 515 Naturschaden pro Sekunde, nach etwa 15 Sekunden ist der Spieler tot. Und <b>Dispel im Pulk:</b> Dann liegt das Pilzfeld im Nahkampf, alle stecken sich an, und die Kette läuft.</p></div>
+        <div class="ablauf"><h4>Ablauf</h4>
+          <ol>
+            <li>Vor dem Pull die Trash-Gruppe links der Arena töten. Das gibt Platz.</li>
+            <li>Der Tank dreht den Boss vom Raid weg. <b>Rotting Breath</b> ist ein Frontalatem (15 Meter, rund 3.400 Schaden) und senkt die erhaltene Heilung 30 Sekunden lang um 25 %.</li>
+            <li><b>Mycosis</b> (Krankheit) trifft mehrere Spieler, rund 17 Mal pro Kill. Infizierte laufen sofort an den Rand und werden dort dispellt. Am Platz wächst ein Pilzfeld, es sieht aus wie braunes Gras.</li>
+            <li>Beginnt ein Pilz zu wirken (<b>Spore Explosion</b>, 5 Sekunden, rund 3.600 Schaden): weggehen.</li>
+            <li><b>Putrefaction:</b> Der ganze Raid zieht gemeinsam auf saubere Fläche, die Pilze entstehen auf den alten Plätzen.</li>
+            <li>Der Boss muss liegen, bevor der Raum voll ist.</li>
+          </ol>
+        </div>
+        <p class="unsicher">Neben dem Video gibt es nur eine Textquelle. Die Zeit ist knapp: In 15 Sekunden müssen Laufweg und Dispel passen, also kurze Wege zum Rand und Dispeller, die mitschauen.</p>
+      </div>
+      <figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Ancient of Decay: Infizierte laufen an den Rand und werden dort dispellt, der Raid zieht gemeinsam weiter, der Raum füllt sich mit Pilzfeldern">
+        <svg viewBox="0 0 360 240" role="img">
+          <rect width="360" height="240" fill="#1f2a1a"/>
+          <rect x="8" y="8" width="344" height="224" rx="14" fill="#2a3a24" stroke="#4a6238" stroke-width="2"/>
+          <!-- alte Pilzfelder -->
+          <g fill="#8a6a3a" stroke="#4d3a1c" stroke-width="1.5"><ellipse cx="330" cy="40" rx="15" ry="11"/><ellipse cx="334" cy="70" rx="13" ry="11"/><ellipse cx="300" cy="28" rx="15" ry="10"/></g>
+          <!-- Felder der Infizierten -->
+          <g class="d-p1" fill="#8a6a3a" stroke="#4d3a1c" stroke-width="1.5"><ellipse cx="332" cy="104" rx="14" ry="11"/><ellipse cx="330" cy="136" rx="14" ry="11"/></g>
+          <!-- Felder auf den alten Plätzen -->
+          <g class="d-p2" fill="#8a6a3a" stroke="#4d3a1c" stroke-width="1.5"><ellipse cx="212" cy="96" rx="14" ry="10"/><ellipse cx="238" cy="112" rx="13" ry="10"/><ellipse cx="262" cy="92" rx="13" ry="10"/><ellipse cx="184" cy="66" rx="13" ry="10"/></g>
+          <!-- weitere Felder -->
+          <g class="d-p3" fill="#8a6a3a" stroke="#4d3a1c" stroke-width="1.5"><ellipse cx="300" cy="160" rx="14" ry="10"/><ellipse cx="326" cy="182" rx="14" ry="10"/><ellipse cx="270" cy="60" rx="13" ry="10"/><ellipse cx="286" cy="124" rx="13" ry="10"/><ellipse cx="238" cy="42" rx="13" ry="10"/></g>
+          <text class="lbl" x="20" y="226">braun: Pilzfeld, nicht betreten</text>
+          <g class="d-raid">
+            <path d="M150,62 L96,34 L106,88Z" fill="#ff6b5e" opacity=".18"/>
+            <use href="#t-boss" x="150" y="62"/><use href="#t-tank" x="122" y="52"/>
+            <use href="#t-nah" x="178" y="84"/><use href="#t-schurke" x="158" y="94"/>
+            <use href="#t-heil" x="210" y="120"/><use href="#t-fern" x="236" y="104"/><use href="#t-heil" x="246" y="130"/><use href="#t-fern" x="222" y="144"/>
+            <g class="d-inf" style="--dx:108px;--dy:8px"><circle class="d-ring puls" cx="212" cy="96" r="14" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-fern" x="212" y="96"/></g>
+            <g class="d-inf" style="--dx:136px;--dy:74px"><circle class="d-ring puls" cx="192" cy="58" r="14" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-nah" x="192" y="58"/></g>
+          </g>
+        </svg>
+        <div class="schritte">
+          <p class="s1"><b>1</b>Mycosis: an den Rand laufen, erst dort dispellen. Das Pilzfeld bleibt am Rand.</p>
+          <p class="s2"><b>2</b>Putrefaction: Der ganze Raid zieht gemeinsam auf saubere Fläche.</p>
+          <p class="s3"><b>3</b>Jede Runde kostet Platz. Der Boss muss liegen, bevor der Raum voll ist.</p>
+        </div>
+      </figure>
+      <div class="jobs" style="grid-column:1/-1">
+        <div class="job tank"><h4>Tank</h4><p>Boss vom Raid weggedreht halten und beim Umzug mitnehmen. Putrid Strike trifft hart (rund 3.300 bis 6.900). Wechsel beim Tank-Debuff.</p></div>
+        <div class="job heil"><h4>Heiler</h4><p>Feste Dispel-Reihenfolge mit Namen. Krankheiten entfernen nur Priester, Schamanen und Paladine, Druiden nicht. Nach dem Atem bekommt der Tank 25 % weniger Heilung.</p></div>
+        <div class="job nah"><h4>Nahkampf</h4><p>Mit Mycosis sofort raus an den Rand, nie am Boss dispellen lassen. Auf die Füße schauen.</p></div>
+        <div class="job fern"><h4>Fernkampf</h4><p>Nah am Rand der freien Fläche stehen. Pilzfelder eng nebeneinander an den Rand legen, das spart Platz.</p></div>
+        <div class="job schurke"><h4>Schurke</h4><p>Mit Mycosis Sprint zum Rand und den eigenen Namen rufen. Ein Großer Naturschutztrank kauft dir hier Zeit.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 6 ANARA ============ -->
+  <article class="boss" id="anara">
+    <header>
+      <span class="nr">6</span><h3>Anara Chillwind</h3><span class="ort">Süd · Southern Peaks · Boss 1</span>
+      <a class="video" href="https://youtu.be/itCVJvogAM0?t=918" target="_blank" rel="noopener">Im Video ab 15:18</a>
+    </header>
+    <div class="inhalt zwei">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="kurz">Der schwerste Einstieg der drei Flügel, erst 63 Gilden haben sie gelegt. Ein Tanz gegen den Uhrzeigersinn: Markierte legen am Rand ab, der ganze Raid rückt nach jedem Sternenregen ein Stück weiter. 1,6 Millionen Leben, keine Adds.</p>
+        <div class="toetet"><h4>Das tötet uns</h4><p><b>Zu früher Dispel:</b> Lunar Mark wird entfernt, während der Spieler noch in der Gruppe steht, und der Stern landet mitten im Nahkampf. Und <b>Starfall</b> auf alle, die stehen bleiben.</p></div>
+        <div class="ablauf"><h4>Ablauf</h4>
+          <ol>
+            <li>Boss steht auf dem inneren Ring, Fernkämpfer außen. Alles wandert langsam gegen den Uhrzeigersinn.</li>
+            <li><b>Lunar Mark</b> auf mehrere Spieler, trifft hart. Zum Rand laufen, erst dort dispellen. Am Platz bleibt ein Stern liegen, der wie Feuer wirkt.</li>
+            <li><b>Starfall</b> (2,5 Sekunden Zauber) merkt sich, wo jeder steht, und lässt dort Sterne fallen: 4.842 Arkanschaden im Umkreis von 3 Metern. Alle gehen gemeinsam ein kleines Stück gegen den Uhrzeigersinn.</li>
+            <li>Der Boss springt in die Mitte: Schaden auf alle und drei Rückstöße.</li>
+            <li><b>Phase 2, Umbral Mark:</b> nur drei Spieler, aber der Debuff zieht Nachbarn an sich. Noch weiter raus und schnell dispellen.</li>
+            <li><b>Singularity</b> nach etwa 2:15 Minuten: ein Sog in die Mitte, hineingezogen zu werden ist tödlich. Die schnellsten Kills liegen bei etwa 2:10, also vorher.</li>
+          </ol>
+        </div>
+        <div class="toetet" style="border-left-color:var(--gold);background:rgba(240,192,96,.07)"><h4 style="color:var(--gold)">Der Boss, an dem alle hingen</h4><p>In einer Stichprobe der ersten Nacht standen 95 Versuche gegen 3 Kills, im Schnitt 16 Versuche bis zum ersten Kill. Auch Echo wipte hier. Häufigste Todesursache in den längsten Wipes: Singularity (18), dann Starfall, Umbral Expulsion und Lunar Mark (je 9).</p></div>
+        <p class="unsicher">Laut einem Guide entgeht man dem Mitte-Angriff und der Singularity, wenn man hinter der Rampe außer Sicht steht. Die Gilde im Video hat Phase 2 kaum gesehen, der Boss lag vorher.</p>
+      </div>
+      <figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Anara Chillwind: Boss auf dem inneren Ring, Markierte legen am Rand ab, der Raid rückt gegen den Uhrzeigersinn weiter">
+        <svg viewBox="0 0 360 240" role="img">
+          <rect width="360" height="240" fill="#16243a"/>
+          <circle cx="180" cy="122" r="108" fill="#22344f" stroke="#4a6a94" stroke-width="2"/>
+          <circle cx="180" cy="122" r="52" fill="none" stroke="#9db3a8" stroke-dasharray="3 6" opacity=".6"/>
+          <path d="M150,26 A100,100 0 0 0 96,66" fill="none" stroke="#5fd39a" stroke-width="2" marker-end="url(#pf)"/>
+          <defs><marker id="pf" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 8,4 0,8Z" fill="#5fd39a"/></marker></defs>
+          <text class="lbl" x="18" y="22">Laufrichtung</text>
+          <!-- alte Sterne -->
+          <g class="a-fall" fill="#ffe36b"><use href="#stern" x="180" y="96" opacity=".9"/><use href="#stern" x="204" y="84" opacity=".9"/><use href="#stern" x="222" y="40" opacity=".9"/><use href="#stern" x="188" y="30" opacity=".9"/><use href="#stern" x="250" y="62" opacity=".9"/></g>
+          <!-- liegende Sterne der Markierten -->
+          <g class="a-liegt" fill="#bfe1ff"><use href="#stern" x="92" y="92"/><use href="#stern" x="82" y="124"/></g>
+          <!-- Raid rückt -->
+          <g class="a-rueck">
+            <use href="#t-boss" x="180" y="70"/><use href="#t-tank" x="180" y="42"/>
+            <use href="#t-nah" x="180" y="100"/><use href="#t-schurke" x="204" y="88"/>
+            <use href="#t-fern" x="222" y="42"/><use href="#t-heil" x="190" y="30"/><use href="#t-fern" x="250" y="64"/>
+          </g>
+          <g class="a-mark" style="--dx:-66px;--dy:52px"><circle class="a-ring puls" cx="158" cy="40" r="14" fill="none" stroke="#bfe1ff" stroke-width="2.5"/><use href="#t-fern" x="158" y="40"/></g>
+          <g class="a-mark" style="--dx:-74px;--dy:32px"><circle class="a-ring puls" cx="156" cy="92" r="14" fill="none" stroke="#bfe1ff" stroke-width="2.5"/><use href="#t-nah" x="156" y="92"/></g>
+        </svg>
+        <div class="schritte">
+          <p class="s1"><b>1</b>Lunar Mark: zum Rand laufen, erst dort dispellen. Der Stern bleibt am Rand liegen.</p>
+          <p class="s2"><b>2</b>Starfall: Alle rücken ein Stück gegen den Uhrzeigersinn.</p>
+          <p class="s3"><b>3</b>Die Sterne fallen auf die alten Plätze. Niemand steht mehr dort.</p>
+        </div>
+      </figure>
+      <div class="jobs" style="grid-column:1/-1">
+        <div class="job tank"><h4>Tank</h4><p>Zwei Tanks. Boss auf dem inneren Ring Stück für Stück gegen den Uhrzeigersinn ziehen. Wer Lunar Fire oder Umbral Fire hat, trägt es aus der Gruppe, der andere übernimmt.</p></div>
+        <div class="job heil"><h4>Heiler</h4><p>Fünf Heiler empfohlen. Dispel erst, wenn der Markierte am Rand steht, dann aber sofort. Die Marke trifft hart.</p></div>
+        <div class="job nah"><h4>Nahkampf</h4><p>Nach Starfall mit dem Boss mitrücken. Mit Marke raus aus dem Pulk, bevor jemand dispellt.</p></div>
+        <div class="job fern"><h4>Fernkampf</h4><p>Außenring. Marken am Rand ablegen und jede neue Marke ein Stück weiter links, damit Platz bleibt.</p></div>
+        <div class="job schurke"><h4>Schurke</h4><p>Sprint für Umbral Mark aufheben: Der Sog hält dich sonst bei den anderen Markierten fest.</p></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="rest">
+  <h2>Die weiteren Bosse in Kürze</h2>
+  <p class="unter">Je Boss die Punkte, die über Kill oder Wipe entscheiden, aus dem Video der Gilde Progress und den ersten Kill-Auswertungen.</p>
+
+  <h2 class="fluegel">Süd · Southern Peaks</h2>
+  <div class="kurzkarten">
+    <article class="kk" id="minderel">
+      <header><h3>Elder Minderel</h3><span class="ort">Boss 2 im Flügel</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=1161" target="_blank" rel="noopener">19:21</a></header>
+      <ul>
+        <li><b>Start:</b> Heiler heilen den freundlichen Bären voll. Erst dann fällt der Schild des Bosses.</li>
+        <li><b>Zwei Huntresses</b> getrennt tanken. Lunar Beam: Nahkämpfer raus. Bei 50 % kanalisiert sie Lunar Rage: weg von ihr und solange die andere angreifen.</li>
+        <li><b>Druid of the Claw</b> lässt sich nicht tanken, ist aber langsam. Alle drauf, Betäubungen aneinanderreihen (Hammer of Justice, Cheap Shot, Kidney Shot, Concussion Blow).</li>
+        <li>Fernkämpfer töten die Gegner auf den Eisplattformen links und rechts.</li>
+        <li><b>Boss:</b> Cyclone geht in seine Blickrichtung, ausweichen. Moonfire auf alle durchheilen. Tankwechsel bei Faerie Fire.</li>
+      </ul>
+    </article>
+    <article class="kk" id="stillwind">
+      <header><h3>Tracker Stillwind</h3><span class="ort">Endboss des Flügels</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=1439" target="_blank" rel="noopener">23:59</a></header>
+      <ul>
+        <li><b>Sofort tot</b> ist, wer von der Plattform oder aus dem Raum gedrückt wird, auch am Eingang.</li>
+        <li><b>Howling Wind:</b> erst leichter, dann starker Schub. Gegen den Wind anlaufen, solange Zeit ist.</li>
+        <li><b>Multi-Shot:</b> Kegel auf einen zufälligen Spieler. Alle stehen nah am Boss, dann ist der Weg aus dem Kegel kurz.</li>
+        <li><b>Frostfallen</b> (Freezing Arrow) bleiben den ganzen Kampf liegen und frieren ein. Es werden immer mehr.</li>
+        <li><b>Serrated Barb</b> (2.226 bis 2.460 Schaden plus Blutung auf zufälligen Spielern) ist die häufigste Todesursache: sofort heilen.</li>
+        <li>Rund 2,3 Millionen Leben. Ab etwa 3:00 bis 3:22 Minuten wird er wütend, Kills dauern 3:40 bis 3:55.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2 class="fluegel" id="ost">Ost · Verdant Labyrinth (nach Ancient of Decay)</h2>
+  <div class="kurzkarten">
+    <article class="kk">
+      <header><h3>Time-Lost Battalion</h3><span class="ort">Boss 2 im Flügel</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=1761" target="_blank" rel="noopener">29:21</a></header>
+      <ul>
+        <li><b>Drei Bosse nacheinander:</b> Dämonenjäger Vaelorian, Riese Basaltus, dann Astraea (im Video ein Drache). Jeder bringt Adds mit: Flächenschaden. Ein Guide rechnet mit <b>vier Tanks</b>.</li>
+        <li>Bei rund 45 % wird der nächste aktiv. Zweiter Tank nimmt ihn, der Raid drückt den alten auf 35 %, dann ist er immun.</li>
+        <li><b>Dämonenjäger:</b> Feuer unter ihm, der Tank zieht ihn heraus. Bei Metamorphosis locker verteilen.</li>
+        <li><b>Basaltus:</b> Boulder Toss in Blickrichtung, nie vor ihm stehen. Avalanche wirft alle hoch.</li>
+        <li><b>Drache:</b> Bombe auf einem Spieler, weit weg ablegen. Schild mit Dauerschaden: Schild zerschlagen, Kugeln ausweichen.</li>
+        <li><b>Zweite Runde 35 bis 0 %:</b> Der Dämonenjäger kommt mit seiner alten Bedrohungsliste zurück und läuft auf die Heiler. Sofort spotten.</li>
+      </ul>
+    </article>
+    <article class="kk">
+      <header><h3>Sylvestris Dusksong</h3><span class="ort">Endboss des Flügels</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=2010" target="_blank" rel="noopener">33:30</a></header>
+      <ul>
+        <li>Boss und Greif teilen sich ein Leben. Zuerst nur Sylvestris, der Greif fliegt.</li>
+        <li><b>Charged Shot</b> trifft den Tank sehr hart. <b>Ricochet</b> ist Schaden auf den Raid.</li>
+        <li>Landet der Greif Stormwraith, nimmt Sylvestris 99 % weniger Schaden (Elune's Grace): Ziel wechseln. Er springt zufällige Spieler an, 10 Meter Abstand halten.</li>
+        <li><b>Ruination</b> ist ein Fluch, der nach 10 Sekunden mit 8.669 bis 10.075 Schattenschaden auslöst: vorher entfluchen, mindestens ein Magier oder Druide.</li>
+        <li>Am Ende sitzt der Boss auf dem Greif: beide Mechaniken zusammen, Schaden auf beide.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2 class="fluegel" id="council">Schluss · The Rootspire</h2>
+  <div class="kurzkarten">
+    <article class="kk">
+      <header><h3>Council of Thorns</h3><span class="ort">vier Bosse, ein Leben</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=2135" target="_blank" rel="noopener">35:35</a></header>
+      <ul>
+        <li><b>Großer Sprung in der Schwierigkeit.</b> Die Gilde spielte vier Tanks, je einer pro Boss, und zog die Bosse weit auseinander.</li>
+        <li><b>Hurricane</b> von Baelin Ashleaf trifft einen zufälligen Spieler extrem hart, Reichweite 40 Meter. Baelin bleibt unten, die anderen drei werden die Rampe hinaufgezogen, und der Raid steht oben außer Reichweite.</li>
+        <li>Unten bleiben nur sein Tank, ein paar Heiler sowie Jäger und Magier, die die Treants endlos kiten (verlangsamen, wurzeln, betäuben).</li>
+        <li>Schaden auf den Feral-Druiden (Totenkopf). Seine Wut mit Tranquilizing Shot entfernen.</li>
+        <li>Beim Heiler-Druiden jede Tranquility kicken, der Zauber ist schnell. Die Zauber der Caster-Bossin per Sichtlinie brechen.</li>
+      </ul>
+    </article>
+    <article class="kk">
+      <header><h3>Nythus the Dreambound</h3><span class="ort">vorletzter Boss</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=2462" target="_blank" rel="noopener">41:02</a></header>
+      <ul>
+        <li>Startet, sobald jemand ihn anspricht. Tank seitlich: <b>Breath of Decay</b> ist ein Frontalangriff, Tankwechsel alle zwei Stapel.</li>
+        <li><b>Emerald Lightning</b> springt von Spieler zu Spieler und wird mit jedem Sprung stärker. In Paaren oder Dreiergruppen verteilen, rund 15 Meter Abstand.</li>
+        <li><b>Crushing Brambles</b> fesseln einen Spieler und töten ihn, wenn die Zeit abläuft. Betäuben setzt die Zeit zurück, dann töten. Nahkämpfer laufen dabei nicht zwischen den Gruppen durch.</li>
+        <li>Bei voller Energie <b>Unstable Dream:</b> hoher Schaden auf alle, Heiler haben unbegrenzt Mana. Danach ist der Boss 10 Sekunden betäubt und nimmt doppelten Schaden.</li>
+        <li>Die Gilde spielte sechs Heiler. Eine Zeitgrenze war nicht zu erkennen.</li>
+      </ul>
+    </article>
+    <article class="kk">
+      <header><h3>The Wild King</h3><span class="ort">Endboss, drei Phasen</span><a class="video" href="https://youtu.be/itCVJvogAM0?t=2713" target="_blank" rel="noopener">45:13</a></header>
+      <ul>
+        <li><b>Phase 1, Tierformen.</b> Rabe: Fear auf vier bis fünf Spieler (Tremor Totem), Blutung auf dem Tank (Wechsel). Nashorn: stürmt einen Spieler an, Savage Slam, raus aus dem Nahkampf. Spinne: webt fünf Spieler ein, alle stapeln und die Netze mit Flächenschaden öffnen.</li>
+        <li>Viel Naturschaden (Cosmic Wrath): Naturwiderstand und Totems lohnen sich.</li>
+        <li><b>Phase 2 ab 60 %:</b> Wisps verfolgen einen zufälligen Spieler. Erreicht eins sein Ziel, stirbt alles im Umkreis von 20 Metern. Durch den Boss kiten, dort sterben sie im Flächenschaden. Sapper Charges für die Spinnenphase aufheben.</li>
+        <li><b>Phase 3 ab 45 %:</b> keine Tierformen mehr, Fears laufen weiter, grüne Pfützen meiden, Gift dispellen.</li>
+        <li><b>Kettenblitz auf den Haupttank:</b> Tank weit weg vom Raid. Grounding Totem fängt ihn ab.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="schurke">
+  <h2>Schurken-Buffs: die Leiste aus dem Video</h2>
+  <p class="unter">Die Verbrauchsgüter-Leiste des Schurken im Video, Platz für Platz wie im Bild: zwei Reihen mit je sieben Symbolen. Die Zahlen auf den Symbolen im Video sind Stapelgrößen im Rucksack.</p>
+
+  <div class="leiste-gut" aria-label="Obere Reihe der Leiste">
+    <div class="gut"><i>1</i><b>Flask of the Titans</b><span>+1.200 Leben, 2 Stunden, bleibt nach dem Tod</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>2</i><b>Elixir of the Mongoose</b><span>+25 Beweglichkeit, +2 % kritische Treffer, 30 Minuten</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>3</i><b>Juju Might</b><span>graue Schuppe: +40 Angriffskraft, nur 10 Minuten</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>4</i><b>Juju Power</b><span>grüne Schuppe: +30 Stärke, 30 Minuten</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>5</i><b>Dense Weightstone</b><span>oranges Zeichen: +8 Schaden auf eine stumpfe Waffe, 30 Minuten</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>6</i><b>Grüne runde Flasche</b><span>hält 1 Stunde. Der Form nach Elixir of Greater Agility (+25 Beweglichkeit), die Farbe passt nicht ganz</span><em class="sicher offen">offen</em></div>
+    <div class="gut"><i>7</i><b>Rumsey Rum Black Label</b><span>der Krug: +15 Ausdauer, 15 Minuten</span><em class="sicher wohl">wahrscheinlich</em></div>
+  </div>
+  <div class="leiste-gut" aria-label="Untere Reihe der Leiste">
+    <div class="gut"><i>1</i><b>Nicht erkannt</b><span>Stapel von 40, vermutlich das Buff-Essen</span><em class="sicher offen">offen</em></div>
+    <div class="gut"><i>2</i><b>Türkise Flasche mit Korken</b><span>wirkt 30 Minuten. Form wie ein Trollblut-Trank, kein Treffer unter den bekannten Symbolen</span><em class="sicher offen">offen</em></div>
+    <div class="gut"><i>3</i><b>Dragonbreath Chili</b><span>der dampfende Topf: 5 % Chance auf einen Feuerstoß bei Nahkampftreffern, 10 Minuten, läuft neben dem Essen</span><em class="sicher wohl">wahrscheinlich</em></div>
+    <div class="gut"><i>4</i><b>Elixir of the Phalanx</b><span>neu in Forever: +400 Leben, +500 Rüstung, 30 Minuten</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>5</i><b>Instant Poison</b><span>Haupthand. Rang VI: 20 % Chance auf 91 bis 121 Naturschaden, 30 Minuten</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>6</i><b>Deadly Poison</b><span>Nebenhand. Rang V: 30 % Chance, 124 Naturschaden über 12 Sekunden, stapelt bis 5</span><em class="sicher ja">sicher</em></div>
+    <div class="gut"><i>7</i><b>Dense Sharpening Stone</b><span>grauer Stein auf Rot: +8 Schaden auf eine scharfe Waffe, 30 Minuten</span><em class="sicher ja">sicher</em></div>
+  </div>
+  <p class="lesart"><b>Die drei offenen Symbole</b> klärt im Spiel ein Blick auf den Tooltip. Ein Standbild gibt nur Form und Farbe her, und die wurden gegen die Symboldateien der Forever-Datenbank verglichen.</p>
+
+  <h3 class="zwischen">Was in Forever anders läuft</h3>
+  <ul class="regeln">
+    <li><b>Weltbuffs sind im Raid weg</b><span>Sie fallen beim Betreten der Instanz ab. Vorher sammeln lohnt nicht.</span></li>
+    <li><b>Fläschchen und Elixiere stapeln</b><span>Ein Fläschchen plus mehrere Elixiere gleichzeitig. Zwei Elixiere mit demselben Wert (etwa zweimal Beweglichkeit) stapeln nicht.</span></li>
+    <li><b>Gift und Stein auf derselben Waffe</b><span>Deshalb hat der Schurke im Video beides. Juju Might und Winterfall Firewater stapeln dagegen nicht.</span></li>
+    <li><b>Nur das Fläschchen überlebt den Tod</b><span>Elixiere, Essen und Rum sind nach jedem Wipe weg. Für einen Abend mit vielen Versuchen genug Nachschub einpacken.</span></li>
+    <li><b>Neu: Major Frenzy Potion</b><span>+80 Angriffskraft für 30 Sekunden. Passt in kurze Schadensfenster wie den Geist bei Gharalis.</span></li>
+  </ul>
+
+  <h3 class="zwischen">Packliste Schurke für heute</h3>
+  <div class="tabwrap">
+  <table class="gut">
+    <thead><tr><th>Wofür</th><th>Was</th><th>Hinweis</th></tr></thead>
+    <tbody>
+      <tr><td>Dauerhaft</td><td>Flask of the Titans, Elixir of the Mongoose, Juju Power, Juju Might, Elixir of the Phalanx</td><td>Juju Might hält nur 10 Minuten: vor jedem ernsten Versuch neu</td></tr>
+      <tr><td>Essen</td><td>Swiftstrike Steak (+20 Beweglichkeit) oder Grilled Squid (+1 % kritische Treffer), dazu Dragonbreath Chili</td><td>Die Guides sind sich beim Essen nicht einig, beides ist vertretbar</td></tr>
+      <tr><td>Waffen</td><td>Instant Poison Haupthand, Deadly Poison Nebenhand, je ein Stein dazu</td><td>Stein: Dense (+8 Schaden, wie im Video) oder Elemental Sharpening Stone (+2 % kritische Treffer), je nach Guide</td></tr>
+      <tr><td>Energie</td><td>Thistle Tea (Disteltee)</td><td>Sofort 100 Energie, 5 Minuten Abklingzeit. Am Ende von Adrenaline Rush trinken</td></tr>
+      <tr><td>Schutz</td><td>Großer Naturschutztrank, Großer Schattenschutztrank</td><td>Fangen je 1.950 bis 3.250 Schaden ab. Natur: Bandalar, Gharalis, Ancient of Decay. Schatten: Kathris</td></tr>
+      <tr><td>Notfall</td><td>Major Healing Potion, Heavy Runecloth Bandage, Free Action Potion</td><td>Verband gegen die Thorns Aura bei Bandalar</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Woher das stammt</b></p>
+    <ul id="quellen">
+      <li>Video "Hyjal Summit Raid Guide and Walkthrough | WoW Forever" von Shindigg (Gilde Progress, kompletter Durchlauf), hochgeladen am 10.12.2026: <a href="https://www.youtube.com/watch?v=itCVJvogAM0" target="_blank" rel="noopener">youtube.com/watch?v=itCVJvogAM0</a>. Jede Bosskarte verlinkt die Stelle.</li>
+      <li>Boss-Guides auf Basis von Kill-Videos und Logs vom 10.12.2026: <a href="https://forg.gg/en/forever/raids/hyjal-summit" target="_blank" rel="noopener">forg.gg</a>, <a href="https://umbralmarket.com/forever/guides/hyjal-summit" target="_blank" rel="noopener">umbralmarket.com</a>, <a href="https://classicwowforever.com/boss-guides/bandalar/" target="_blank" rel="noopener">classicwowforever.com</a>, <a href="https://www.warcrafttavern.com/forever/guides/hyjal-summit/" target="_blank" rel="noopener">warcrafttavern.com</a> (Flügel-Zuordnung).</li>
+      <li>Kill-Zahlen je Boss: <a href="https://wowforeverprogress.com/en/raids/hyjal-summit" target="_blank" rel="noopener">wowforeverprogress.com</a>, Abruf am 10.12.2026. Log-Auswertung der ersten Nacht: <a href="https://timesaver.gg/guides/wow-forever/hyjal-summit" target="_blank" rel="noopener">timesaver.gg</a>.</li>
+      <li>Verbrauchsgüter: Tooltips der Wowhead-Datenbank für Forever, <a href="https://www.icy-veins.com/wow-forever/combat-rogue-melee-dps-pve-consumables-consumables" target="_blank" rel="noopener">Icy Veins</a>, <a href="https://www.method.gg/wow-forever/class-guides/combat-rogue/enchants-and-consumables" target="_blank" rel="noopener">Method</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-combat-rogue-enchants/" target="_blank" rel="noopener">Conquest Capped</a>. Weltbuffs: <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026" target="_blank" rel="noopener">Blizzard-Hotfix vom 23.11.2026</a>.</li>
+    </ul>
+    <p>Der Raid ist seit dem 09.12.2026 offen. Zahlen und Zeiten stammen aus ersten Kills und können sich mit Hotfixes ändern. Wo das Video selbst unsicher ist, steht "Offen" dabei.</p>
+  </div>
+</footer>
+
+<style>
+/* Bandalar: Treants laufen ein und sterben */
+.b-tr{animation:btr var(--dur,12s) infinite ease-out}
+@keyframes btr{0%{transform:translate(0,0);opacity:0}3%{opacity:1}22%,34%{transform:translate(var(--dx),var(--dy));opacity:1}40%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+/* Gloomlurker */
+.g-nebel{animation:gnebel var(--dur,12s) infinite}
+@keyframes gnebel{0%,3%{opacity:0}14%,94%{opacity:.9}100%{opacity:0}}
+.g-horror{animation:ghorror var(--dur,14s) infinite}
+@keyframes ghorror{0%,33%{opacity:0}37%,62%{opacity:1}68%,100%{opacity:0}}
+/* Ancient of Decay */
+.d-inf{animation:dinf var(--dur,14s) infinite ease-in-out}
+@keyframes dinf{0%,4%{transform:translate(0,0)}15%,26%{transform:translate(var(--dx),var(--dy))}34%,100%{transform:translate(0,0)}}
+.d-ring{animation:dring var(--dur,14s) infinite}
+@keyframes dring{0%,2%{opacity:0}5%,21%{opacity:1}25%,100%{opacity:0}}
+.d-p1{animation:dp1 var(--dur,14s) infinite}
+@keyframes dp1{0%,20%{opacity:0}25%,95%{opacity:1}100%{opacity:0}}
+.d-raid{animation:draid var(--dur,14s) infinite ease-in-out}
+@keyframes draid{0%,38%{transform:translate(0,0)}52%,95%{transform:translate(-58px,72px)}100%{transform:translate(0,0)}}
+.d-p2{animation:dp2 var(--dur,14s) infinite}
+@keyframes dp2{0%,52%{opacity:0}58%,95%{opacity:1}100%{opacity:0}}
+.d-p3{animation:dp3 var(--dur,14s) infinite}
+@keyframes dp3{0%,70%{opacity:0}78%,95%{opacity:1}100%{opacity:0}}
+/* Gharalis */
+.k-boss{animation:kboss var(--dur,14s) infinite ease-in-out}
+@keyframes kboss{0%,3%{transform:translate(0,0)}11%{transform:translate(58px,58px)}21%{transform:translate(0,116px)}31%,100%{transform:translate(-58px,58px)}}
+.k-p1{animation:kp1 var(--dur,14s) infinite}.k-p2{animation:kp2 var(--dur,14s) infinite}.k-p3{animation:kp3 var(--dur,14s) infinite}
+@keyframes kp1{0%{opacity:0}4%,94%{opacity:.75}100%{opacity:0}}
+@keyframes kp2{0%,12%{opacity:0}16%,94%{opacity:.75}100%{opacity:0}}
+@keyframes kp3{0%,22%{opacity:0}26%,94%{opacity:.75}100%{opacity:0}}
+.k-geist{animation:kgeist var(--dur,14s) infinite}
+@keyframes kgeist{0%,67%{opacity:0;transform:translateY(10px)}72%,95%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+/* Kathris */
+.q-klon{animation:qklon var(--dur,14s) infinite}
+@keyframes qklon{0%,60%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}
+.q-lauf{animation:qlauf var(--dur,14s) infinite linear}
+@keyframes qlauf{0%,62%{transform:translate(0,0);opacity:0}67%{transform:translate(0,0);opacity:1}86%{transform:translate(var(--dx),var(--dy));opacity:1}90%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.q-bumm{animation:qbumm var(--dur,14s) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes qbumm{0%,83%{opacity:0;transform:scale(.4)}87%{opacity:.6;transform:scale(1)}92%,100%{opacity:0;transform:scale(1.2)}}
+/* Anara */
+.a-mark{animation:amark var(--dur,14s) infinite ease-in-out}
+@keyframes amark{0%,4%{transform:translate(0,0)}18%,30%{transform:translate(var(--dx),var(--dy))}44%,94%{transform:translate(calc(var(--dx) + 14px),calc(var(--dy) + 4px))}100%{transform:translate(0,0)}}
+.a-ring{animation:aring var(--dur,14s) infinite}
+@keyframes aring{0%,2%{opacity:0}5%,24%{opacity:1}28%,100%{opacity:0}}
+.a-liegt{animation:aliegt var(--dur,14s) infinite}
+@keyframes aliegt{0%,24%{opacity:0}29%,94%{opacity:1}100%{opacity:0}}
+.a-rueck{animation:arueck var(--dur,14s) infinite ease-in-out}
+@keyframes arueck{0%,36%{transform:translate(0,0)}52%,94%{transform:translate(-34px,12px)}100%{transform:translate(0,0)}}
+.a-fall{animation:afall var(--dur,14s) infinite}
+@keyframes afall{0%,68%{opacity:0;transform:translateY(-26px)}76%,94%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+</style>
+
+<script>
+(function(){
+  var knoepfe=document.querySelectorAll('.rollen button');
+  function setze(r){
+    if(r){document.body.setAttribute('data-rolle',r)}else{document.body.removeAttribute('data-rolle')}
+    knoepfe.forEach(function(k){k.setAttribute('aria-pressed',String(k.dataset.rolle===r))});
+    try{localStorage.setItem('hyjal-rolle',r)}catch(e){}
+  }
+  knoepfe.forEach(function(k){k.addEventListener('click',function(){setze(k.dataset.rolle)})});
+  var alt='';try{alt=localStorage.getItem('hyjal-rolle')||''}catch(e){}
+  if(alt)setze(alt);
+})();
+</script>
+</body>
+</html>
