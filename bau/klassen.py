@@ -44,8 +44,7 @@ KLASSEN_PREP = {
         ],
         "kann": ["<b>Unterbrechen:</b> Kick sperrt die Zauberschule 5 Sekunden. Bei Kathris deine wichtigste Taste.",
                  "<b>Betäuben:</b> Kidney Shot und Cheap Shot.",
-                 "<b>Sap</b> bricht in Forever die Verstohlenheit nicht, trifft aber nur ein Ziel gleichzeitig.",
-                 "Die ganze Leiste aus dem Video steht weiter unten im Abschnitt Schurken-Buffs."],
+                 "<b>Sap</b> bricht in Forever die Verstohlenheit nicht, trifft aber nur ein Ziel gleichzeitig."],
     },
     "priester": {
         "rollen": "Heiler oder Fernkampf",

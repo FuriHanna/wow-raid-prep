@@ -311,7 +311,7 @@ SEITE = """<!DOCTYPE html>
 
 <nav class="leiste" aria-label="Bosse">
   <div class="wrap">
-    <div class="chips"><a href="#route">Route</a><a href="#vorher">Vorher</a>{nav}<a href="#rest">Weitere</a><a href="#klassen">Klassen</a><a href="#schurke">Schurke</a></div>
+    <div class="chips"><a href="#route">Route</a><a href="#vorher">Vorher</a>{nav}<a href="#rest">Weitere</a><a href="#klassen">Klassen</a></div>
     <div class="du"><span id="du-text">Du siehst: <b>alle Rollen</b></span><a href="#wahl">ändern</a></div>
   </div>
 </nav>
