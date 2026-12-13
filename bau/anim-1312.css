@@ -1,0 +1,16 @@
+/* Version 3: Überschreibungen und neue Animationen (13.12.2026) */
+.wl text.grau{fill:#6f857b}
+/* Route heute: Gharalis, Kathris, Mitte, Battalion, Mitte, Anara */
+@keyframes wlauf{0%,4%{transform:translate(0,-85px)}14%,24%{transform:translate(0,-125px)}34%{transform:translate(0,0)}44%,58%{transform:translate(108px,0)}66%{transform:translate(0,0)}76%,96%{transform:translate(0,45px)}100%{transform:translate(0,-85px)}}
+/* Ancient of Decay: Raid im Uhrzeigersinn */
+@keyframes draid{0%,38%{transform:translate(0,0)}52%,95%{transform:translate(64px,70px)}100%{transform:translate(0,0)}}
+/* Anara: Markierte gehen raus und kommen zur rotierten Gruppe zurück */
+@keyframes amark{0%,4%{transform:translate(0,0)}18%,30%{transform:translate(var(--dx),var(--dy))}44%,94%{transform:translate(-40px,14px)}100%{transform:translate(0,0)}}
+@keyframes arueck{0%,36%{transform:translate(0,0)}52%,94%{transform:translate(-40px,14px)}100%{transform:translate(0,0)}}
+/* Battalion: Wechsel bei 50 % */
+@keyframes tb1{0%,2%{transform:scaleX(1)}14%{transform:scaleX(.5)}22%,68%{transform:scaleX(.35)}78%,98%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes tb2{0%,14%{transform:scaleX(1)}32%{transform:scaleX(.5)}40%,78%{transform:scaleX(.35)}88%,98%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes tb3{0%,36%{transform:scaleX(1)}56%{transform:scaleX(.5)}64%,88%{transform:scaleX(.35)}97%,98%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+/* Sylvestris: ab 50 % beide getrennt aktiv */
+@keyframes yboss{0%,100%{transform:none}}
+@keyframes yziel1{0%,2%{opacity:0}4%,32%{opacity:1}35%,68%{opacity:0}71%,97%{opacity:1}100%{opacity:0}}

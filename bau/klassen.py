@@ -20,7 +20,8 @@ KLASSEN_PREP = {
             ("Vergelter", "Flask of Supreme Power (+150 Zauberschaden), Elixir of the Mongoose oder Grizzly, Juju Might, Dragonbreath Chili."),
         ],
         "kann": ["<b>Entfernen:</b> Cleanse nimmt Magie, Gift und Krankheit. Purify nimmt Gift und Krankheit.",
-                 "<b>Betäuben:</b> Hammer of Justice.",
+                 "<b>Betäuben:</b> Hammer of Justice. Holy Wrath betäubt bei Kathris alle Seelen auf einmal.",
+                 "<b>Schutz-Paladin</b> tankt beim Council am besten Elder Sendariel: Consecration hat keine Zielgrenze.",
                  "<b>Nicht:</b> keine Unterbrechung, kein Entfluchen."],
     },
     "jaeger": {
@@ -30,7 +31,7 @@ KLASSEN_PREP = {
             ("Mana", "Major Mana Potion und Demonic Rune."),
             ("Fläschchen", "Die Guides sind uneins: Flask of the Titans oder Flask of Distilled Wisdom. Einer hält ein Fläschchen für verzichtbar."),
         ],
-        "kann": ["<b>Tranquilizing Shot</b> entfernt einen Raserei-Effekt (Council of Thorns). Das Buch dafür droppt laut Video früher im Raid.",
+        "kann": ["<b>Tranquilizing Shot</b> entfernt einen Raserei-Effekt: beim Council Tiger's Lust von Baelin Ashleaf. Das Buch dafür droppt laut Progress-Guide bei Tracker Stillwind.",
                  "<b>Pet:</b> zieht vor Gharalis die Fische weg.",
                  "<b>Hunter's Mark</b> macht das Add bei Gloomlurker im Nebel sichtbar.",
                  "<b>Freezing Trap</b> hat in Forever 30 Sekunden Abklingzeit."],

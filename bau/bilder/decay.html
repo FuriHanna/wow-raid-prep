@@ -1,28 +1,29 @@
-<figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Ancient of Decay: Infizierte laufen an den Rand und werden dort dispellt, der Raid zieht gemeinsam weiter, der Raum füllt sich mit Pilzfeldern">
-        <svg viewBox="0 0 360 240" role="img">
-          <rect width="360" height="240" fill="#1f2a1a"/>
-          <rect x="8" y="8" width="344" height="224" rx="14" fill="#2a3a24" stroke="#4a6238" stroke-width="2"/>
-          <!-- alte Pilzfelder -->
-          <g fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="330" cy="40" rx="15" ry="11"/><ellipse cx="334" cy="70" rx="13" ry="11"/><ellipse cx="300" cy="28" rx="15" ry="10"/></g>
-          <!-- Felder der Infizierten -->
-          <g class="d-p1" fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="332" cy="104" rx="14" ry="11"/><ellipse cx="330" cy="136" rx="14" ry="11"/></g>
-          <!-- Felder auf den alten Plätzen -->
-          <g class="d-p2" fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="212" cy="96" rx="14" ry="10"/><ellipse cx="238" cy="112" rx="13" ry="10"/><ellipse cx="262" cy="92" rx="13" ry="10"/><ellipse cx="184" cy="66" rx="13" ry="10"/></g>
-          <!-- weitere Felder -->
-          <g class="d-p3" fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="300" cy="160" rx="14" ry="10"/><ellipse cx="326" cy="182" rx="14" ry="10"/><ellipse cx="270" cy="60" rx="13" ry="10"/><ellipse cx="286" cy="124" rx="13" ry="10"/><ellipse cx="238" cy="42" rx="13" ry="10"/></g>
-          <text class="lbl" x="20" y="226">rotbraun: Pilzfeld, nicht betreten</text>
-          <g class="d-raid">
-            <path d="M150,62 L96,34 L106,88Z" fill="#ff6b5e" opacity=".18"/>
-            <use href="#t-boss" x="150" y="62"/><use href="#t-tank" x="122" y="52"/>
-            <use href="#t-nah" x="178" y="84"/><use href="#t-schurke" x="158" y="94"/>
-            <use href="#t-heil" x="210" y="120"/><use href="#t-fern" x="236" y="104"/><use href="#t-heil" x="246" y="130"/><use href="#t-fern" x="222" y="144"/>
-            <g class="d-inf" style="--dx:108px;--dy:8px"><circle class="d-ring puls" cx="212" cy="96" r="14" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-fern" x="212" y="96"/></g>
-            <g class="d-inf" style="--dx:136px;--dy:74px"><circle class="d-ring puls" cx="192" cy="58" r="14" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-nah" x="192" y="58"/></g>
-          </g>
-        </svg>
-        <div class="schritte">
-          <p class="s1"><b>1</b>Mycosis: an den Rand laufen, erst dort dispellen. Das Pilzfeld bleibt am Rand.</p>
-          <p class="s2"><b>2</b>Putrefaction: Der ganze Raid zieht gemeinsam auf saubere Fläche.</p>
-          <p class="s3"><b>3</b>Jede Runde kostet Platz. Der Boss muss liegen, bevor der Raum voll ist.</p>
-        </div>
-      </figure>
+<figure class="bild" style="margin:0;--dur:14s" aria-label="Aufstellung Ancient of Decay: Der Raid steht in einer Linie hinter dem Boss. Spieler mit Mycosis laufen nach links raus und werden dort entfernt. Bei Putrefaction zieht der Raid gemeinsam im Uhrzeigersinn weiter.">
+  <svg viewBox="0 0 360 240" role="img">
+    <rect width="360" height="240" fill="#1f2a1a"/>
+    <rect x="8" y="8" width="344" height="224" rx="14" fill="#2a3a24" stroke="#4a6238" stroke-width="2"/>
+    <!-- alte Pilzfelder links -->
+    <g fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="30" cy="40" rx="15" ry="11"/><ellipse cx="26" cy="70" rx="13" ry="11"/><ellipse cx="60" cy="28" rx="15" ry="10"/></g>
+    <!-- Felder der Infizierten -->
+    <g class="d-p1" fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="36" cy="104" rx="14" ry="11"/><ellipse cx="34" cy="136" rx="14" ry="11"/></g>
+    <!-- Felder auf den alten Plätzen -->
+    <g class="d-p2" fill="#8f3a36" stroke="#4a1a1a" stroke-width="1.5"><ellipse cx="170" cy="104" rx="14" ry="10"/><ellipse cx="156" cy="124" rx="13" ry="10"/><ellipse cx="182" cy="118" rx="13" ry="10"/><ellipse cx="168" cy="136" rx="13" ry="10"/></g>
+    <text class="lblh" x="20" y="226" style="fill:#7dff8a">Mycosis: links raus</text>
+    <text class="lblh" x="340" y="226" text-anchor="end" style="fill:#f0c060">Putrefaction: im Uhrzeigersinn weiter</text>
+    <defs><marker id="dpf" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 8,4 0,8Z" fill="#f0c060"/></marker></defs>
+    <path d="M206,150 Q226,198 270,196" fill="none" stroke="#f0c060" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#dpf)"/>
+    <g class="d-raid">
+      <path d="M210,62 L264,24 L280,74Z" fill="#ff6b5e" opacity=".18"/>
+      <use href="#t-boss" x="210" y="62"/><use href="#t-tank" x="238" y="50"/>
+      <use href="#t-nah" x="186" y="82"/><use href="#t-schurke" x="198" y="96"/>
+      <use href="#t-heil" x="170" y="104"/><use href="#t-fern" x="182" y="118"/><use href="#t-heil" x="156" y="124"/><use href="#t-fern" x="168" y="136"/>
+      <g class="d-inf" style="--dx:-134px;--dy:0px"><circle class="d-ring puls" cx="170" cy="104" r="14" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-heil" x="170" y="104"/></g>
+      <g class="d-inf" style="--dx:-122px;--dy:12px"><circle class="d-ring puls" cx="156" cy="124" r="14" fill="none" stroke="#7dff8a" stroke-width="2.5"/><use href="#t-heil" x="156" y="124"/></g>
+    </g>
+  </svg>
+  <div class="schritte">
+    <p class="s1"><b>1</b>Mycosis auf drei Spielern: links raus, dort entfernt sie der eine feste Entferner.</p>
+    <p class="s2"><b>2</b>Putrefaction: Der ganze Raid zieht gemeinsam im Uhrzeigersinn weiter.</p>
+    <p class="s3"><b>3</b>Auf den alten Plätzen wachsen Pilze. Links ist frei für die nächsten Felder.</p>
+  </div>
+</figure>
