@@ -1,0 +1,29 @@
+<figure class="bild" style="margin:0;--dur:15s" aria-label="Ablauf The Wild King: In Spinnen- und Rabenform steht der Raid auf dem Boss und öffnet die Kokons mit Flächenschaden. Ein Wild Spirit mit blauem Strahl verfolgt einen Spieler, der läuft durch den Boss, dort stirbt der Spirit. In der Endphase erscheinen große grüne Flächen, aus denen alle sofort rausgehen.">
+  <svg viewBox="0 0 360 240" role="img">
+    <rect width="360" height="240" fill="#1f2a22"/>
+    <circle cx="180" cy="122" r="108" fill="#4a4a30" stroke="#6d6a45" stroke-width="2"/>
+    <g stroke="#6b5a36" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"><path d="M90,80 Q150,110 130,190"/><path d="M260,60 Q210,120 270,180"/><path d="M110,200 Q180,160 250,210"/></g>
+    <text class="lbl" x="10" y="18">Rand meiden: dort erscheinen die Spirits</text>
+    <!-- Assimilation -->
+    <g class="w-pool" fill="#9be35a" opacity="0"><circle cx="112" cy="82" r="30"/><circle cx="262" cy="96" r="30"/><circle cx="196" cy="196" r="28"/></g>
+    <use href="#t-boss" x="180" y="122"/>
+    <use href="#t-tank" x="180" y="94"/>
+    <!-- Raid gesammelt -->
+    <g class="w-raid">
+      <use href="#t-nah" x="160" y="132"/><use href="#t-schurke" x="200" y="134"/><use href="#t-heil" x="170" y="150"/><use href="#t-fern" x="192" y="152"/><use href="#t-heil" x="150" y="148"/>
+      <g class="w-raus"><use href="#t-fern" x="112" y="90"/></g>
+    </g>
+    <g class="w-kokon" fill="#eef2f0" stroke="#9aa39f" stroke-width="1.5"><ellipse cx="160" cy="132" rx="8" ry="11"/><ellipse cx="200" cy="134" rx="8" ry="11"/><ellipse cx="170" cy="150" rx="8" ry="11"/><ellipse cx="192" cy="152" rx="8" ry="11"/><ellipse cx="150" cy="148" rx="8" ry="11"/></g>
+    <circle class="w-aoe" cx="176" cy="142" r="30" fill="#ffe36b" opacity="0"/>
+    <!-- Wild Spirit -->
+    <g class="w-flucht"><use href="#t-fern" x="262" y="170"/></g>
+    <g class="w-spirit"><circle cx="330" cy="200" r="9" fill="#e6f2ff" stroke="#69b4ff" stroke-width="3"/></g>
+    <path class="w-strahl" d="M322,196 L270,174" stroke="#69b4ff" stroke-width="3"/>
+    <circle class="w-tod" cx="186" cy="128" r="18" fill="#69b4ff" opacity="0"/>
+  </svg>
+  <div class="schritte hoch">
+    <p class="s1"><b>1</b>Spinne und Rabe: Alle stehen auf dem Boss. Kokons auf fünf Spielern mit Flächenschaden öffnen.</p>
+    <p class="s2"><b>2</b>Wild Spirit mit blauem Strahl auf dir: Lauf durch den Boss, dort stirbt er im Cleave. Nie warten.</p>
+    <p class="s3"><b>3</b>Endphase: drei große grüne Flächen (Assimilation). Sofort raus, sie heilen den Boss.</p>
+  </div>
+</figure>

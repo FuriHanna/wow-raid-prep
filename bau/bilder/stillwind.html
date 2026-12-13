@@ -1,0 +1,27 @@
+<figure class="bild" style="margin:0;--dur:15s" aria-label="Ablauf Tracker Stillwind: Der Raid steht eng um den Boss, nicht auf der Seite des Tanks, und weicht Multi-Shot mit einem Schritt aus. Bei Freezing Arrow zieht der ganze Raid gemeinsam weiter, der Tank zuerst. Bei Howling Wind laufen alle gegen den Wind, damit niemand von der Plattform fällt.">
+  <svg viewBox="0 0 360 240" role="img">
+    <rect width="360" height="240" fill="#1d2a33"/>
+    <path d="M30,30 L300,18 L340,90 L326,210 L60,224 L14,130Z" fill="#c4d0d4" stroke="#ff6b5e" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text class="lblh" x="352" y="12" text-anchor="end" style="fill:#ff6b5e">Rand: Absturz ist tödlich</text>
+    <!-- Fallen -->
+    <g class="s-falle" fill="#bfe8ff" stroke="#3a8dbf" stroke-width="2"><circle cx="186" cy="120" r="12"/><circle cx="206" cy="140" r="12"/><circle cx="168" cy="146" r="12"/></g>
+    <!-- Wind -->
+    <g class="s-wind" stroke="#3a8dbf" stroke-width="3" stroke-linecap="round" fill="none"><path d="M40,70 h60 m-8,-6 8,6 -8,6"/><path d="M30,120 h60 m-8,-6 8,6 -8,6"/><path d="M40,170 h60 m-8,-6 8,6 -8,6"/></g>
+    <text class="lblh s-wind" x="40" y="54" style="fill:#10181a">Wind schiebt nach rechts: dagegen laufen</text>
+    <g class="s-alle">
+      <path class="s-kegel" d="M150,110 L60,40 L110,24Z" fill="#ff8a3c" opacity=".35"/>
+      <path class="s-multi" d="M180,126 L230,220 L300,180Z" fill="#ff6b5e" opacity="0"/>
+      <use href="#t-boss" x="180" y="126"/>
+      <use href="#t-tank" x="152" y="102"/>
+      <use href="#t-nah" x="204" y="118"/><use href="#t-heil" x="210" y="138"/>
+      <g class="s-schritt"><use href="#t-fern" x="200" y="156"/><use href="#t-heil" x="222" y="150"/></g>
+      <use href="#t-schurke" x="182" y="152"/><use href="#t-fern" x="164" y="146"/><use href="#t-fern" x="206" y="98"/>
+    </g>
+    <text class="lblh" x="8" y="236" style="fill:#ffb27a">orange: Feuerklinge um den Tank</text>
+  </svg>
+  <div class="schritte hoch">
+    <p class="s1"><b>1</b>Alle eng um den Boss, nicht auf der Tankseite. Multi-Shot zielt auf euch: ein Schritt zur Seite.</p>
+    <p class="s2"><b>2</b>Freezing Arrow: Die Fallen sind nach 3 Sekunden scharf. Alle ziehen gemeinsam weiter, der Tank zuerst.</p>
+    <p class="s3"><b>3</b>Howling Wind schiebt zum Rand: dagegen laufen. Wer von der Plattform fällt, ist tot.</p>
+  </div>
+</figure>

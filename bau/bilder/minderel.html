@@ -1,0 +1,40 @@
+<figure class="bild" style="margin:0;--dur:15s" aria-label="Ablauf Elder Minderel: Zwei Huntresses links und rechts, 30 Meter auseinander. Alle greifen erst die linke an, bei 50 Prozent wechseln alle nach rechts, ein Kiter zieht den Druid of the Claw. Sind beide tot, heilen die Heiler Ala'ro voll, dann wird der Elder angreifbar.">
+  <svg viewBox="0 0 360 240" role="img">
+    <rect width="360" height="240" fill="#5f5844"/>
+    <rect x="8" y="8" width="344" height="224" rx="16" fill="#7d7157" stroke="#a39575" stroke-width="2"/>
+    <circle cx="48" cy="206" r="40" fill="#3a8d8f"/><circle cx="312" cy="206" r="40" fill="#3a8d8f"/>
+    <g fill="#e9f3f4" opacity=".8"><circle cx="40" cy="198" r="5"/><circle cx="58" cy="212" r="4"/><circle cx="306" cy="200" r="5"/><circle cx="322" cy="214" r="4"/></g>
+    <!-- Ala'ro -->
+    <ellipse cx="180" cy="26" rx="22" ry="11" fill="#b48a5a" stroke="#08110e" stroke-width="1.5"/>
+    <text class="lblh" x="210" y="22">Ala'ro</text>
+    <rect x="150" y="40" width="60" height="6" rx="3" fill="#2a2618"/>
+    <rect class="m-hp" x="150" y="40" width="60" height="6" rx="3" fill="#63d68b"/>
+    <!-- Elder -->
+    <circle class="m-schild" cx="180" cy="78" r="22" fill="#5aa7ff" fill-opacity=".2" stroke="#5aa7ff" stroke-width="2.5"/>
+    <use href="#t-boss" x="180" y="78"/>
+    <text class="lblh m-schild" x="208" y="82">immun</text>
+    <!-- Huntresses -->
+    <path d="M92,104 H268" stroke="#f0c060" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text class="lblh" x="180" y="120" text-anchor="middle" style="fill:#f0c060">30 Meter</text>
+    <circle class="m-rage" cx="80" cy="104" r="34" fill="#c9a6ff" opacity="0"/>
+    <g class="m-hl"><circle cx="80" cy="104" r="11" fill="#c98bd6" stroke="#08110e" stroke-width="1.5"/><text class="lblh" x="80" y="84" text-anchor="middle">Huntress</text></g>
+    <g class="m-hr"><circle cx="280" cy="104" r="11" fill="#c98bd6" stroke="#08110e" stroke-width="1.5"/><text class="lblh" x="280" y="84" text-anchor="middle">Huntress</text></g>
+    <use href="#t-tank" x="62" y="104" class="m-hl"/><use href="#t-tank" x="298" y="104" class="m-hr"/>
+    <!-- Heiler bei Ala'ro -->
+    <use href="#t-heil" x="140" y="34"/><use href="#t-heil" x="222" y="44"/>
+    <g class="m-heil" stroke="#63d68b" stroke-width="2" opacity="0"><path d="M146,32 L160,28"/><path d="M216,40 L200,30"/></g>
+    <!-- Raid -->
+    <g class="m-raid">
+      <use href="#t-nah" x="96" y="124"/><use href="#t-schurke" x="112" y="134"/>
+      <use href="#t-fern" x="88" y="152"/><use href="#t-fern" x="124" y="154"/><use href="#t-heil" x="106" y="166"/>
+    </g>
+    <!-- Druid of the Claw und Kiter -->
+    <g class="m-claw"><circle cx="312" cy="42" r="12" fill="#8a5a2a" stroke="#08110e" stroke-width="1.5"/><text class="lblh" x="312" y="26" text-anchor="middle">Bär-Druide</text></g>
+    <g class="m-kite"><use href="#t-fern" x="284" y="56"/></g>
+  </svg>
+  <div class="schritte hoch">
+    <p class="s1"><b>1</b>Zwei Huntresses, 30 Meter auseinander. Der Elder ist immun. Alle auf die linke Huntress.</p>
+    <p class="s2"><b>2</b>Linke bei 50 %: Lunar Rage. Alle auf die rechte. Ein Kiter zieht den Druid of the Claw.</p>
+    <p class="s3"><b>3</b>Beide Huntresses tot: Die Heiler bringen Ala'ro auf 100 %, dann ist der Elder dran.</p>
+  </div>
+</figure>

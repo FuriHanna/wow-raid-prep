@@ -1,0 +1,33 @@
+<figure class="bild" style="margin:0;--dur:15s" aria-label="Aufstellung Nythus: Boss am Rand der runden Plattform, Tank seitlich im Atem, Nahkampf und Heiler rechts vom Boss gesammelt, Fernkampf in Paaren verteilt. Ranken fesseln einen Spieler, die anderen greifen sie an. Bei vollem Mana stößt der Boss alle zurück und ist danach betäubt.">
+  <svg viewBox="0 0 360 240" role="img">
+    <rect width="360" height="240" fill="#2a2117"/>
+    <circle cx="180" cy="126" r="108" fill="#3f5a45" stroke="#5c7a62" stroke-width="2"/>
+    <path d="M180,40 L190,116 L266,126 L190,136 L180,212 L170,136 L94,126 L170,116Z" fill="#4a6650" opacity=".8"/>
+    <path d="M172,36 L84,76 L120,104Z" fill="#ff6b5e" opacity=".3"/>
+    <use href="#t-boss" x="180" y="30"/>
+    <use href="#t-tank" x="116" y="78"/>
+    <!-- Nahkampf und Heiler rechts -->
+    <use href="#t-nah" x="212" y="38"/><use href="#t-schurke" x="228" y="50"/><use href="#t-heil" x="244" y="38"/><use href="#t-heil" x="218" y="60"/><use href="#t-nah" x="240" y="64"/>
+    <!-- Fernkampf in Paaren -->
+    <g id="ny-paare">
+      <use href="#t-fern" x="128" y="150"/><use href="#t-fern" x="144" y="160"/>
+      <use href="#t-fern" x="206" y="176"/><use href="#t-heil" x="222" y="168"/>
+      <use href="#t-fern" x="268" y="124"/><use href="#t-fern" x="282" y="136"/>
+      <use href="#t-fern" x="172" y="214"/>
+    </g>
+    <text class="lblh" x="292" y="166">rund 15 Meter</text><text class="lblh" x="292" y="178">Abstand</text>
+    <!-- Kettenblitz -->
+    <path class="n-blitz" d="M180,44 L160,90 L170,96 L146,140 L136,144" fill="none" stroke="#7dff8a" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Ranken -->
+    <g class="n-dorn"><circle cx="206" cy="176" r="14" fill="none" stroke="#6b8f2a" stroke-width="4" stroke-dasharray="3 3"/><rect x="186" y="194" width="40" height="5" rx="2" fill="#222"/><rect class="n-zeit" x="186" y="194" width="40" height="5" rx="2" fill="#ff6b5e"/></g>
+    <g class="n-hilfe" stroke="#ffe36b" stroke-width="1.8" stroke-dasharray="3 3"><path d="M150,160 L194,174"/><path d="M262,130 L216,170"/><path d="M176,208 L200,186"/></g>
+    <!-- Rückstoß und Betäubung -->
+    <circle class="n-stoss" cx="180" cy="30" r="20" fill="none" stroke="#5fd39a" stroke-width="4"/>
+    <g class="n-stun"><text class="lblh" x="180" y="8" text-anchor="middle" style="fill:#ffe36b">10 s betäubt · doppelter Schaden</text></g>
+  </svg>
+  <div class="schritte hoch">
+    <p class="s1"><b>1</b>Tank seitlich im Atem, Nahkampf und Heiler rechts gesammelt, Fernkampf verteilt in Paaren. Der Kettenblitz bleibt so im Paar.</p>
+    <p class="s2"><b>2</b>Ranken fesseln einen Spieler: sofort angreifen, notfalls betäuben, bevor der Zauber durchläuft.</p>
+    <p class="s3"><b>3</b>Volles Mana: Rückstoß, 30 Sekunden Turbo, dann 10 Sekunden betäubt mit doppeltem Schaden.</p>
+  </div>
+</figure>

@@ -347,6 +347,77 @@ footer ul{padding-left:18px}
 /* Sylvestris: ab 50 % beide getrennt aktiv */
 @keyframes yboss{0%,100%{transform:none}}
 @keyframes yziel1{0%,2%{opacity:0}4%,32%{opacity:1}35%,68%{opacity:0}71%,97%{opacity:1}100%{opacity:0}}
+/* Elder Minderel */
+.m-hp{transform-box:fill-box;transform-origin:left center;animation:mhp var(--dur,15s) infinite}
+@keyframes mhp{0%,68%{transform:scaleX(.3)}84%,96%{transform:scaleX(1)}100%{transform:scaleX(.3)}}
+.m-schild{animation:mschild var(--dur,15s) infinite}
+@keyframes mschild{0%,82%{opacity:1}86%,97%{opacity:0}100%{opacity:1}}
+.m-rage{animation:mrage var(--dur,15s) infinite}
+@keyframes mrage{0%,34%{opacity:0}38%,62%{opacity:.4}66%,100%{opacity:0}}
+.m-hl{animation:mhl var(--dur,15s) infinite}
+@keyframes mhl{0%,62%{opacity:1}66%,98%{opacity:0}100%{opacity:1}}
+.m-hr{animation:mhr var(--dur,15s) infinite}
+@keyframes mhr{0%,70%{opacity:1}74%,98%{opacity:0}100%{opacity:1}}
+.m-raid{animation:mraid var(--dur,15s) infinite ease-in-out}
+@keyframes mraid{0%,34%{transform:translate(0,0)}42%,64%{transform:translate(170px,0)}74%,96%{transform:translate(70px,-50px)}100%{transform:translate(0,0)}}
+.m-claw,.m-kite{animation:mclaw var(--dur,15s) infinite linear}
+@keyframes mclaw{0%,34%{opacity:0;transform:translate(0,0)}37%{opacity:1;transform:translate(0,0)}64%{opacity:1;transform:translate(-64px,10px)}67%,100%{opacity:0;transform:translate(-64px,10px)}}
+.m-heil{animation:mheil var(--dur,15s) infinite}
+@keyframes mheil{0%,74%{opacity:0}78%,96%{opacity:1}100%{opacity:0}}
+/* Tracker Stillwind */
+.s-multi{animation:smulti var(--dur,15s) infinite}
+@keyframes smulti{0%,4%{opacity:0}8%,28%{opacity:.45}32%,100%{opacity:0}}
+.s-schritt{animation:sschritt var(--dur,15s) infinite ease-in-out}
+@keyframes sschritt{0%,12%{transform:translate(0,0)}18%,96%{transform:translate(-34px,16px)}100%{transform:translate(0,0)}}
+.s-falle{animation:sfalle var(--dur,15s) infinite}
+@keyframes sfalle{0%,36%{opacity:0}40%{opacity:.5}46%,96%{opacity:1}100%{opacity:0}}
+.s-alle{animation:salle var(--dur,15s) infinite ease-in-out}
+@keyframes salle{0%,42%{transform:translate(0,0)}56%,96%{transform:translate(-60px,-6px)}100%{transform:translate(0,0)}}
+.s-wind{animation:swind var(--dur,15s) infinite}
+@keyframes swind{0%,66%{opacity:0}70%,96%{opacity:1}100%{opacity:0}}
+/* Council of Thorns */
+.c-kick{animation:ckick var(--dur,15s) infinite}
+@keyframes ckick{0%,4%{opacity:0}8%,28%{opacity:1}32%,100%{opacity:0}}
+.c-wirbel{animation:cwirbel var(--dur,15s) infinite}
+@keyframes cwirbel{0%,34%{opacity:0}36%,46%{opacity:1}50%,100%{opacity:0}}
+.c-treant{animation:ctreant var(--dur,15s) infinite ease-in}
+@keyframes ctreant{0%,36%{opacity:0;transform:translate(0,0)}40%{opacity:1;transform:translate(0,0)}52%,58%{opacity:1;transform:translate(-80px,12px)}62%,100%{opacity:0;transform:translate(-80px,12px)}}
+.c-aoe{animation:caoe var(--dur,15s) infinite}
+@keyframes caoe{0%,53%{opacity:0}57%{opacity:.55}62%,100%{opacity:0}}
+.c-hurr{animation:churr var(--dur,15s) infinite}
+@keyframes churr{0%,66%{opacity:0}70%,96%{opacity:1}100%{opacity:0}}
+.c-mitte{animation:cmitte var(--dur,15s) infinite ease-in-out}
+@keyframes cmitte{0%,71%{transform:translate(0,0)}77%,96%{transform:translate(0,-36px)}100%{transform:translate(0,0)}}
+/* Nythus */
+.n-blitz{animation:nblitz var(--dur,15s) infinite}
+@keyframes nblitz{0%,6%{opacity:0}8%,13%{opacity:1}15%,17%{opacity:0}19%,25%{opacity:1}27%,100%{opacity:0}}
+.n-dorn{animation:ndorn var(--dur,15s) infinite}
+@keyframes ndorn{0%,34%{opacity:0}37%,62%{opacity:1}66%,100%{opacity:0}}
+.n-zeit{transform-box:fill-box;transform-origin:left center;animation:nzeit var(--dur,15s) infinite linear}
+@keyframes nzeit{0%,36%{transform:scaleX(1)}62%,100%{transform:scaleX(.15)}}
+.n-hilfe{animation:nhilfe var(--dur,15s) infinite}
+@keyframes nhilfe{0%,40%{opacity:0}44%,62%{opacity:1}66%,100%{opacity:0}}
+.n-stoss{transform-box:fill-box;transform-origin:center;animation:nstoss var(--dur,15s) infinite ease-out}
+@keyframes nstoss{0%,68%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1)}80%{opacity:0;transform:scale(5)}100%{opacity:0;transform:scale(.5)}}
+.n-stun{animation:nstun var(--dur,15s) infinite}
+@keyframes nstun{0%,79%{opacity:0}82%,96%{opacity:1}100%{opacity:0}}
+/* The Wild King */
+.w-kokon{animation:wkokon var(--dur,15s) infinite}
+@keyframes wkokon{0%,8%{opacity:0}12%,24%{opacity:1}28%,100%{opacity:0}}
+.w-aoe{animation:waoe var(--dur,15s) infinite}
+@keyframes waoe{0%,22%{opacity:0}25%{opacity:.55}30%,100%{opacity:0}}
+.w-pool{animation:wpool var(--dur,15s) infinite}
+@keyframes wpool{0%,66%{opacity:0}70%,96%{opacity:.5}100%{opacity:0}}
+.w-raus{animation:wraus var(--dur,15s) infinite ease-in-out}
+@keyframes wraus{0%,72%{transform:translate(0,0)}78%,96%{transform:translate(40px,34px)}100%{transform:translate(0,0)}}
+.w-spirit{animation:wspirit var(--dur,15s) infinite linear}
+@keyframes wspirit{0%,34%{opacity:0;transform:translate(0,0)}36%{opacity:1;transform:translate(0,0)}58%{opacity:1;transform:translate(-144px,-72px)}61%,100%{opacity:0;transform:translate(-144px,-72px)}}
+.w-strahl{animation:wstrahl var(--dur,15s) infinite}
+@keyframes wstrahl{0%,36%{opacity:0}38%,46%{opacity:1}49%,100%{opacity:0}}
+.w-flucht{animation:wflucht var(--dur,15s) infinite ease-in-out}
+@keyframes wflucht{0%,38%{transform:translate(0,0)}52%{transform:translate(-76px,-42px)}62%,66%{transform:translate(-120px,-64px)}80%,100%{transform:translate(0,0)}}
+.w-tod{animation:wtod var(--dur,15s) infinite}
+@keyframes wtod{0%,56%{opacity:0}59%{opacity:.6}64%,100%{opacity:0}}
 
 
 /* Route */
