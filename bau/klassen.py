@@ -20,7 +20,7 @@ KLASSEN_PREP = {
             ("Vergelter", "Flask of Supreme Power (+150 Zauberschaden), Elixir of the Mongoose oder Grizzly, Juju Might, Dragonbreath Chili."),
         ],
         "kann": ["<b>Entfernen:</b> Cleanse nimmt Magie, Gift und Krankheit. Purify nimmt Gift und Krankheit.",
-                 "<b>Betäuben:</b> Hammer of Justice. Holy Wrath betäubt bei Kathris alle Seelen auf einmal.",
+                 "<b>Betäuben:</b> Hammer of Justice. Holy Wrath betäubt bei Kathris viele Seelen auf einmal.",
                  "<b>Schutz-Paladin</b> tankt beim Council am besten Elder Sendariel: Consecration hat keine Zielgrenze.",
                  "<b>Nicht:</b> keine Unterbrechung, kein Entfluchen."],
     },

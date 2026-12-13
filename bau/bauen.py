@@ -14,7 +14,7 @@ from daten import (BOSSE, CHECK, GRUPPEN, KILLS, KILLS_STAND, KLASSEN, REGELN, R
                    VIDEO, VIDEO2)
 from klassen import KLASSEN_PREP  # noqa: E402
 
-VERSION = "3"
+VERSION = "3.1"
 REIHENFOLGE = [bid for _, _, _, ids in GRUPPEN for bid in ids]
 HEUTE = GRUPPEN[0][3]
 DANACH = GRUPPEN[1][3]

@@ -62,19 +62,19 @@ BOSSE["gharalis"] = {
         "tank": ["m:Zwei Tanks. Vicious Bite trifft etwa alle 20 Sekunden (9.841 Schaden plus Blutung): danach spottet der andere Tank.",
                  "m:Stören die Säureflächen den Nahkampf, das Krokodil ein Stück weiterziehen.",
                  "m:Kathris haut nur auf den Tank: Ein Tank nimmt sie in der Mitte der Plattform auf.",
-                 "l:Das Krokodil nicht zur Gruppe drehen."],
+                 "l:Den Kopf nicht zur Gruppe drehen: Die Säure landet laut Durchlauf-Video vor dem Krokodil."],
         "heil": ["m:Vier bis fünf Heiler.",
                  "m:Boiling Scream kommt direkt nach dem ersten Spit und immer wieder, sobald der alte Debuff ausläuft: Treffer auf alle plus Schaden über Zeit. Cooldowns einteilen.",
                  "m:Spieler mit Miasma und ihre Nachbarn im Blick behalten, bis sie aus dem Wasser kommen.",
                  "l:Reeking Miasma nicht entfernen wollen, das geht nicht."],
-        "nah": ["m:Hinter dem Krokodil stehen.",
+        "nah": ["m:Seitlich oder hinter dem Krokodil stehen, die Säure landet vorn.",
                 "m:Mit Miasma sofort ins Wasser. Gerade du stehst nah an anderen.",
                 "m:Kommt der Geist, sofort das Ziel wechseln.",
                 "l:Nicht in die violetten Flächen, nicht vor den Kopf."],
-        "fern": ["m:In der Mitte der Plattform stehen, dann sind alle Wege kurz.",
-                 "m:Kommt der Geist, voller Schaden auf ihn.",
+        "fern": ["m:Kommt der Geist, voller Schaden auf ihn.",
                  "m:Jäger: Pets ziehen beim Perlenholen die Fische weg.",
-                 "l:Nicht ohne Miasma ins Wasser fallen."],
+                 "m:Beim Ausweichen auf den Rand achten: Wer ins Wasser fällt, macht keinen Schaden, bis er wieder oben ist.",
+                 "l:Nicht in die violetten Flächen."],
     },
     "klassen": {
         "krieger": "Als Tank: nach jedem Vicious Bite abspotten lassen, die Blutung läuft 20 Sekunden.",
@@ -145,7 +145,7 @@ BOSSE["kathris"] = {
     },
     "klassen": {
         "krieger": "Pummel gehört in die Kick-Liste. Als Tank: Wechsel nach jedem Shrouding Bolt.",
-        "paladin": "Holy Wrath ist laut Progress-Guide das beste Mittel: Er betäubt alle Seelen auf einmal, wenn sie nah beieinander laufen. Bei Welle 3 entscheidend.",
+        "paladin": "Holy Wrath ist laut Progress-Guide das beste Mittel: Er betäubt die Seelen auf einmal, wenn sie nah beieinander laufen. Bei Welle 3 so viele wie möglich erwischen.",
         "jaeger": "Multi-Shot und Volley auf Welle 1 und 2.",
         "schurke": "Kick auf Shriek hat Vorrang. Blade Flurry auf die Seelen. Auf dem Weg: Sap auf die Humanoiden.",
         "priester": "Soul Rip nie entfernen. Fear Ward hilft gegen die Furcht. Mind Soothe hilft, Trash zu umgehen.",
@@ -170,7 +170,7 @@ BOSSE["kathris"] = {
 <li>Humanoiden-Gruppen lassen sich mit Sap (mehrere Schurken) und Mind Soothe umgehen.</li>
 <li>Vorsicht bei der letzten Gruppe: Nach dem Kill erscheint dort ein Vogel zum Hinausfliegen. Wer aufsteigt, zieht die ausgelassene Gruppe.</li>
 </ol>
-<p class="unsicher">Jede Seele, die den Boss erreicht, legt Malady auf alle: 625 Schattenschaden pro Sekunde für 5 Sekunden, stapelnd. Die dritte Welle zählen die Quellen mit 10, 11 oder 12 Seelen. Tortured Mind: Progress-Guide sagt Fluch, ein anderer Guide Magie, also beide Entferner bereithalten. Seelen betäuben: zwei Videos und ein Guide sagen ja, ein Guide sagt wahrscheinlich nicht.</p>
+<p class="unsicher">Jede Seele, die den Boss erreicht, legt Malady auf alle: 625 Schattenschaden pro Sekunde für 5 Sekunden, stapelnd. Die dritte Welle zählen die Quellen mit 10, 11 oder 12 Seelen. Tortured Mind: Progress-Guide sagt Fluch, ein anderer Guide Magie, also beide Entferner bereithalten. Seelen betäuben: zwei Videos und ein Guide sagen ja, ein Guide sagt wahrscheinlich nicht. Welle 3: Beide Videos und der Mobalytics-Guide raten, die Seelen zu betäuben und den Boss zu brennen. Der Guide von forg.gg rät das Gegenteil (erst alle Seelen töten), dort verloren zwei Raids beim Durchdrücken rund zehn Spieler. Der Raidlead entscheidet.</p>
 """,
 }
 
@@ -181,7 +181,7 @@ BOSSE["battalion"] = {
     "merk": [
         ("wechsel", "Erst auf 35 %, DANN wechseln.", "Kommt der nächste Boss, nimmt ihn sofort der zweite Tank. Alle anderen bleiben auf dem alten, bis er bei 35 % rausgeht."),
         ("raus", "Basaltus schaut dich an? Seitlich weg.", "Boulder Toss tötet mit einem Treffer. Sobald er sich zu dir dreht und zaubert, zur Seite laufen."),
-        ("adds", "Kleine Adds sofort töten.", "Die ganze Zeit erscheinen kleine, schwache Adds. Sofort umschwenken und wegmachen."),
+        ("adds", "Kleine Adds sofort töten.", "Mit jedem neuen Boss und ab und zu dazwischen erscheinen kleine, schwache Adds. Sofort umschwenken und wegmachen."),
     ],
     "sehen": [
         ("flaeche", "#ff8a3c", "Feuer unter dem Tank (Fiery Brand)", "Tank läuft weiter, niemand steht drin"),
@@ -226,7 +226,7 @@ BOSSE["battalion"] = {
 <li>Bei rund 50 % wird <b>Basaltus</b> aktiv. Vaelorian wird bis 35 % weitergeschlagen und geht dann raus.</li>
 <li><b>Basaltus</b> wirft ab und zu Spieler hoch. Boulder Toss in Blickrichtung tötet.</li>
 <li>Bei rund 50 % wird <b>Astraea</b> aktiv: Phasic Rend auf dem Tank, Arcane Bloom auf Spielern, Prismatic Aegis als Schild.</li>
-<li>Bei Astraea 50 % kommt Vaelorian zurück. Ab hier stirbt einer nach dem anderen, nie zwei gleichzeitig.</li>
+<li>Bei Astraea 50 % kommt Vaelorian zurück, Astraea geht bei 35 % raus. Danach stirbt einer nach dem anderen, nie zwei gleichzeitig.</li>
 </ol>
 <p class="unsicher">Wann der nächste Boss kommt: Progress-Guide 50 %, Durchlauf-Video und ein Guide 40 bis 45 %. Ein Guide rechnet mit vier Tanks, der Progress-Guide kommt mit zwei aus. Seit dem Hotfix vom 10.12. sind Chaotic Attack und Phasic Rend 10 % schwächer. Trash danach: Howling Matriarch sofort aufnehmen und vom Raid wegdrehen. Vorher im Flügel Infernals auseinanderziehen, damit der Nahkampf nicht verbrennt.</p>
 """,
@@ -235,10 +235,10 @@ BOSSE["battalion"] = {
 BOSSE["anara"] = {
     "name": "Anara Chillwind", "ort": "Süden · Southern Peaks", "t": 918, "t2": 505,
     "bild": "anara",
-    "kurz": "Der schwerste Einstieg der drei Flügel. Zwei Phasen im Wechsel: Lunar mit Markierten und Sternenregen, Umbral mit schwarzen Löchern und Singularity in der Mitte. Wer mitläuft und sauber entfernt, überlebt. Seit Donnerstag deutlich abgeschwächt.",
+    "kurz": "Am ersten Abend der Boss mit den meisten Wipes. Zwei Phasen im Wechsel: Lunar mit Markierten und Sternenregen, Umbral mit schwarzen Löchern und Singularity in der Mitte. Wer mitläuft und sauber entfernt, überlebt. Seit Donnerstag deutlich abgeschwächt.",
     "merk": [
         ("rand", "Lunar Mark? Raus, dann entfernen.", "Fünf Spieler (seit dem Hotfix vom 11.12.) laufen im Uhrzeigersinn aus dem Raid und werden draußen entfernt. Die Marke schadet mehr als der Stern, der liegen bleibt: schnell raus, schnell weg damit."),
-        ("links", "Nach Starfall: alle weiter.", "Sobald Starfall fertig gezaubert ist, rotiert der ganze Raid gegen den Uhrzeigersinn. Großzügig laufen: Wer stehen bleibt, bekommt einen Stern."),
+        ("links", "Nach Starfall: alle weiter.", "Sobald Starfall fertig gezaubert ist, rotiert der ganze Raid gegen den Uhrzeigersinn. Großzügig laufen: Wer stehen bleibt, bekommt einen Stern. Die Richtung sagt der Raidlead an, Hauptsache alle gleich."),
         ("mitte", "Singularity: raus aus der Mitte.", "Der Boss springt in die Mitte. Dort nicht stehen, wenn der Zauber endet. Danach kommen gleich neue Marken: Gesundheitssteine und Heiltränke bereit."),
     ],
     "sehen": [
@@ -542,7 +542,7 @@ BOSSE["gloomlurker"] = {
     "merk": [
         ("ping", "Horror da? Finden, pingen, töten.", "Beim Zauber Beseech the Mists verteilen sich alle rundum um den Boss. Wer das Horror findet, pingt. Es bewegt sich nicht und schadet allen, bis es stirbt."),
         ("kick", "Fog Lurker nie angreifen.", "Der zweite Tank sucht den Fog Lurker sofort und bringt ihn zum Boss. Sonst rührt ihn niemand an."),
-        ("mitte", "Boss nie in 30 Meter Nähe des Horrors.", "Der Nebel am Boss heilt das Horror. Beide Tanks stehen ganz oben auf der Bedrohungsliste, damit der Boss nach Mournful Blow nicht wegläuft."),
+        ("mitte", "Boss nie in 30 Meter Nähe des Horrors.", "So steht es im Progress-Guide. Beide Tanks stehen ganz oben auf der Bedrohungsliste, damit der Boss nach Mournful Blow nicht wegläuft."),
     ],
     "sehen": [
         ("nebel", "#b9b5a4", "Heller Nebel, du siehst kaum etwas", "Bei der Gruppe bleiben, auf Pings achten"),
@@ -553,7 +553,7 @@ BOSSE["gloomlurker"] = {
     "rollen": {
         "tank": ["m:Schnell sein: Boss und Fog Lurker laufen beide getarnt Streife.",
                  "m:Zweiter Tank: den Fog Lurker sofort suchen und zum Boss bringen.",
-                 "m:Beide Tanks auf Platz eins und zwei der Bedrohung: Mournful Blow löscht die Bedrohung des Ziels.",
+                 "m:Beide Tanks auf Platz eins und zwei der Bedrohung: Mournful Blow löscht die Bedrohung des Ziels (laut Mobalytics derzeit fehlerhaft).",
                  "l:Den Boss nie in 30 Meter Nähe des Horrors bringen."],
         "heil": ["m:Fünf Heiler empfohlen.",
                  "m:Solange ein Horror lebt, bekommt jeder laufend Schaden: Gruppenheilung.",
@@ -562,7 +562,7 @@ BOSSE["gloomlurker"] = {
         "nah": ["m:Beim Ping zum Horror rennen, töten, zurück zum Boss.",
                 "m:Ohne Horror eng beim Boss stehen.",
                 "l:Den Fog Lurker nicht anfassen."],
-        "fern": ["m:Mehr als 30 Meter vom Boss stehen, dann trifft Gruesome Wail (1.874 Schaden) nicht.",
+        "fern": ["m:Mehr als 30 Meter vom Boss stehen, dann trifft Gruesome Wail nicht (vor dem Hotfix 1.874 Schaden, seit 10.12. 10 % weniger).",
                  "m:Beim Zauber Beseech the Mists rundum ausschwärmen und suchen.",
                  "l:Das Horror nicht zum Boss ziehen."],
     },
@@ -635,7 +635,7 @@ BOSSE["decay"] = {
 <h4>Ablauf</h4>
 <ol>
 <li>Der Raid steht in einer Linie hinter dem Boss, der Boss schaut weg.</li>
-<li><b>Mycosis</b> trifft drei Spieler gleichzeitig: 515 Naturschaden pro Sekunde, ohne Entfernen nach etwa 15 Sekunden tödlich. Links raus, draußen entfernen.</li>
+<li><b>Mycosis</b> trifft drei Spieler gleichzeitig: vor dem Hotfix 515 Naturschaden pro Sekunde und ohne Entfernen nach etwa 15 Sekunden tödlich, seit 10.12. 20 % schwächer. Links raus, draußen entfernen.</li>
 <li>Wer über ein Pilzfeld läuft, bekommt Mycosis auch.</li>
 <li><b>Putrefaction</b>: Pilze entstehen schnell, explodieren aber erst nach einer Weile. Der Raid zieht gemeinsam im Uhrzeigersinn weiter, links ist dann frei für die nächsten Felder.</li>
 <li>Gut gemacht steigt der Debuff Spore-Scarred nie hoch.</li>
@@ -852,5 +852,5 @@ CHECK = [
     "<b>Drei Sektoren</b> für Kathris mit Raid-Markern setzen, je einer für jede Seelenwelle.",
     "<b>Jäger mit Pet</b> für die Fische vor Gharalis. Drei Perlenläufer bestimmen.",
     "<b>Entferner einteilen:</b> Magie (Priester, Paladin), Fluch (Magier, Druide), Gift (Druide, Paladin, Schamane), Krankheit (Priester, Paladin, Schamane). Bei Ancient of Decay genau einer.",
-    "<b>Schutz:</b> Natur ist fast überall der Hauptschaden. Naturwiderstands-Totem oder Aspect of the Wild, beim Wild King zusätzlich Magic Resistance Potion. Bei Kathris hilft Schattenschutz.",
+    "<b>Schutz je Boss heute:</b> Gharalis Natur (Säure, Miasma), Kathris Schatten, Time-Lost Battalion Feuer, Anara Schatten und Arkan. Später: Natur bei Bandalar, Ancient of Decay, Nythus und dem Wild King (dort zusätzlich Magic Resistance Potion).",
 ]
