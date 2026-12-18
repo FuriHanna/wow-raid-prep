@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barrow Deeps: Spickzettel für Nahkämpfer (10er)</title>
-<meta name="description" content="Barrow Deeps in WoW Forever, 10er Raid: was Nahkämpfer bei den fünf offenen Bossen beachten müssen.">
+<title>Barrow Deeps: alle 8 Bosse (10er)</title>
+<meta name="description" content="Barrow Deeps in WoW Forever, 10er Raid: alle acht Bosse, die letzten vier ausführlich.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css?v=3.1">
 <style>
@@ -17,51 +17,256 @@
 @media(min-width:760px){.blick li{grid-template-columns:190px minmax(0,1fr) minmax(0,1.15fr);align-items:center}}
 .job ul{gap:8px}.job li{font-size:16px}
 .boss{scroll-margin-top:64px}
+.merk.eng li{grid-template-columns:minmax(0,1fr)}
+.jobs.erst{grid-template-columns:minmax(0,1fr)}.jobs.erst .job{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc) inset}
+.tuer{margin:0 0 4px}
+.schritte{min-height:84px}
+.geh3{animation:geh3 var(--dur,12s) infinite ease-in-out}
+@keyframes geh3{0%,68%{transform:translate(0,0)}80%,97%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(0,0)}}
+.bombe{animation:bombe var(--dur,12s) infinite ease-in-out}
+@keyframes bombe{0%,36%{transform:translate(0,0)}46%,54%{transform:translate(var(--dx),var(--dy))}64%,100%{transform:translate(0,0)}}
+.kugel{animation:kugel var(--dur,12s) infinite linear}
+@keyframes kugel{0%,8%{transform:translate(0,0)}28%,100%{transform:translate(134px,0)}}
+.lauf{animation:lauf var(--dur,12s) infinite ease-in-out}
+@keyframes lauf{0%,42%{transform:translate(0,0)}48%,54%{transform:translate(18px,-84px)}60%,100%{transform:translate(98px,-112px)}}
+@media (prefers-reduced-motion:reduce){.bild svg .s2,.bild svg .s3{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="t-tank" class="tok"><circle r="9" fill="#5aa7ff" stroke="#08110e" stroke-width="1.5"/><text>T</text></g>
+    <g id="t-heil" class="tok"><circle r="8" fill="#63d68b" stroke="#08110e" stroke-width="1.5"/><text>H</text></g>
+    <g id="t-nah" class="tok"><circle r="8" fill="#ff7a6b" stroke="#08110e" stroke-width="1.5"/><text>N</text></g>
+    <g id="t-fern" class="tok"><circle r="8" fill="#f2b34c" stroke="#08110e" stroke-width="1.5"/><text>F</text></g>
+    <g id="t-schurke" class="tok"><circle r="8.5" fill="#ff7a6b" stroke="#f0c060" stroke-width="2.5"/><text>S</text></g>
+    <g id="t-add"><circle r="5.5" fill="#b08a5a" stroke="#08110e" stroke-width="1.2"/></g>
+    <g id="t-boss" class="tok"><circle r="16" fill="#c0392b" stroke="#ffd7a0" stroke-width="2"/><text style="font-size:10px;fill:#fff">BOSS</text></g>
+    <g id="t-geist" class="tok"><circle r="7" fill="#e8ecff" fill-opacity=".85" stroke="#a06be0" stroke-width="1.5"/></g>
+    <path id="stern" d="M0,-9 2.6,-2.8 9,-2.8 3.8,1.4 5.6,8 0,4.2 -5.6,8 -3.8,1.4 -9,-2.8 -2.6,-2.8Z"/>
+  </defs>
+</svg>
+
 
 <header class="kopf">
   <div class="wrap">
-    <div class="ober">WoW Forever · 10er Raid · Stand 15.12.2026</div>
+    <div class="ober">WoW Forever · 10er Raid · Stand 18.12.2026</div>
     <h1>Barrow Deeps</h1>
-    <p>Spickzettel für Nahkämpfer. Fünf Bosse sind offen, die Reihenfolge ist frei. Die drei Bosse im Gefängnis brauchen die Brosche der Watchers, dafür gibt es noch keine belegte Taktik.</p>
+    <p>Die letzten vier Bosse ausführlich mit Schaubild, die ersten vier als Kurzfassung. Geschrieben für Nahkämpfer, mit den Aufgaben der anderen Rollen darunter.</p>
     <p style="margin-top:10px"><a href="index.html">Zum 20er: Hyjal Summit</a></p>
   </div>
 </header>
 
 <nav class="leiste" aria-label="Bosse">
   <div class="wrap">
-    <div class="chips"><a class="haupt" href="#blick">Kurzfassung</a><a href="#vorher">Vorher</a><a href="#chillhowl">Chillhowl</a><a href="#tangleclaw">Tangleclaw</a><a href="#khalith">Khalith</a><a href="#well">Well of Sorrow</a><a href="#amethrax">Amethrax</a></div>
+    <div class="chips"><a class="haupt" href="#blick">Kurzfassung</a><a class="haupt" href="#well">Well</a><a class="haupt" href="#dellynar">Del'lynar</a><a class="haupt" href="#ravus">Ravus + Darlissa</a><a class="haupt" href="#sonya">Sonya</a><a href="#vorher">Vorher</a><a href="#chillhowl">Chillhowl</a><a href="#tangleclaw">Tangleclaw</a><a href="#khalith">Khalith</a><a href="#amethrax">Amethrax</a></div>
   </div>
 </nav>
 
 <main class="wrap">
 
 <section id="blick">
-  <h2>Kurzfassung</h2>
-  <p class="unter">Die Prozentzahl sagt, wie viele Versuche in den Logs vom 11. bis 14.12. mit einem Wipe endeten.</p>
+  <h2>Kurzfassung der letzten vier</h2>
+  <p class="unter">Zum Überfliegen kurz vor dem Pull. Tipp auf den Namen für die ganze Taktik.</p>
   <ul class="blick">
-    <li><a href="#chillhowl">Chillhowl<small>18 % Wipes</small></a><span class="tod"><b>Gefahr:</b> Er zieht alle heran, dann schlägt er im Umkreis von 20 Metern zu.</span><span class="tu"><b>Du:</b> Sofort gegen den Sog rauslaufen, weiter als 20 Meter.</span></li>
-    <li><a href="#tangleclaw">Elder Tangleclaw<small>48 % Wipes</small></a><span class="tod"><b>Gefahr:</b> Totems bleiben stehen. Ab 30 % kommen alle vier zugleich.</span><span class="tu"><b>Du:</b> Sofort aufs Totem wechseln, Feuer zuerst. Blasen aufschlagen.</span></li>
-    <li><a href="#khalith">Khalith und Arrax<small>54 % Wipes</small></a><span class="tod"><b>Gefahr:</b> Khalith ist nicht verlangsamt und holt Spieler ein.</span><span class="tu"><b>Du:</b> Khalith dauernd verlangsamen, beide Spinnen zusammen töten.</span></li>
-    <li><a href="#well">Well of Sorrow<small>47 % Wipes</small></a><span class="tod"><b>Gefahr:</b> Niemand steht im Nahkampf, dann trifft Violent Swell den ganzen Raid.</span><span class="tu"><b>Du:</b> Nie alle zugleich raus. Mit Stapeln 8 Meter Abstand halten.</span></li>
-    <li><a href="#amethrax">Amethrax<small>48 % Wipes</small></a><span class="tod"><b>Gefahr:</b> Die Schläge nach vorn und der große Kristall.</span><span class="tu"><b>Du:</b> Immer hinter ihm bleiben, nie vorn vorbeilaufen.</span></li>
+    <li><a href="#well">Well of Sorrow<small>5 Minuten Zeit</small></a><span class="tod"><b>Gefahr:</b> Niemand steht im Nahkampf, dann stirbt der ganze Raid.</span><span class="tu"><b>Du:</b> Am Boss bleiben, 8 Meter Abstand mit Buff, bei etwa 18 Stapeln in eine Pfütze.</span></li>
+    <li><a href="#dellynar">Del'lynar Songwood<small>der leichteste im Gefängnis</small></a><span class="tod"><b>Gefahr:</b> Niemand fängt die Kugel ab.</span><span class="tu"><b>Du:</b> Nur bei deiner Gruppe in die Flugbahn. Nach jeder zweiten Kugel an die Wand gegenüber.</span></li>
+    <li><a href="#ravus">Ravus und Darlissa<small>ein gemeinsamer Lebensbalken</small></a><span class="tod"><b>Gefahr:</b> Verzauberte kommen dem Boss näher als 15 Meter.</span><span class="tu"><b>Du:</b> Verzauberte betäuben. Bombe sofort an den Rand tragen.</span></li>
+    <li><a href="#sonya">Sonya Darkhallow<small>der schwerste</small></a><span class="tod"><b>Gefahr:</b> Der Avatar lebt länger als eine Minute.</span><span class="tu"><b>Du:</b> Im Dunkeln mit der Gruppe weiterlaufen. Alle Cooldowns für den Avatar aufheben.</span></li>
   </ul>
+</section>
+
+
+
+<section id="letzte4">
+  <h2>Die letzten vier Bosse</h2>
+  <p class="unter">Stand 18.12.2026, mit den Abschwächungen vom 16.12. Je Boss: woran Raids sterben, was du dir merkst, wie es abläuft.</p>
+  <div class="toetet gold tuer"><h4>Erst die Tür</h4><p>Del'lynar, Ravus und Darlissa und Sonya stehen hinter der verschlossenen Tür. Dafür braucht <b>ein</b> Spieler die <b>Brooch of the Wardens</b>: alle fünf Splitter der ersten fünf Bosse plus Ruf „Wohlwollend“ (Honored) bei den Watchers. Seine Brosche öffnet für den ganzen Raid. Gebt also alle Splitter derselben Person. Ohne Well of Sorrow fehlt der fünfte.</p></div>
+
+  <article class="boss" id="well">
+    <header><span class="nr">5</span><h3>Well of Sorrow</h3><span class="ort">offen, ohne Brosche</span><span class="stufe" style="--sf:#f0c060">mittel</span></header>
+    <div class="inhalt">
+      <p class="kurz">Ein Wettlauf gegen die Uhr: Nach <b>5 Minuten</b> wird er wütend. Ihr gewinnt, wenn ihr den Buff Power Overwhelming lange haltet, ohne euch gegenseitig damit umzubringen.</p>
+      <div class="toetet"><h4>Daran sterbt ihr</h4><p>Steht niemand im Nahkampf, trifft <b>Violent Swell</b> alle mit rund 937 Frostschaden, etwa viermal pro Sekunde. Es muss immer jemand am Boss bleiben.</p></div>
+      <div class="oben">
+        <div><p class="block-t">So läuft es</p>
+        <figure class="bild" style="margin:0;--dur:15s" aria-label="Well of Sorrow: Spieler verteilt um den Boss, drei Adds sterben getrennt, ein Spieler läuft in eine grüne Pfütze">
+        <svg viewBox="0 0 360 230" role="img">
+          <rect width="360" height="230" fill="#172a33"/><circle cx="180" cy="112" r="96" fill="#1f3d4a"/><circle cx="180" cy="112" r="34" fill="#2b6d7d"/>
+          <g class="s1"><circle class="puls" cx="180" cy="62" r="27" fill="#7fd4ff" fill-opacity=".16" stroke="#7fd4ff" stroke-width="2"/><circle class="puls" cx="84" cy="142" r="27" fill="#7fd4ff" fill-opacity=".16" stroke="#7fd4ff" stroke-width="2"/><circle class="puls" cx="290" cy="138" r="27" fill="#7fd4ff" fill-opacity=".16" stroke="#7fd4ff" stroke-width="2"/><text class="lblh" x="180" y="20" text-anchor="middle">8 Meter Abstand</text></g>
+          <g class="s2"><circle cx="112" cy="66" r="10" fill="#b08a5a" stroke="#ffe36b" stroke-width="2"/><circle cx="254" cy="62" r="10" fill="#b08a5a" stroke="#08110e"/><circle cx="196" cy="188" r="10" fill="#b08a5a" stroke="#08110e"/><text class="lblh" x="112" y="46" text-anchor="middle">zuerst</text><text class="lblh" x="180" y="20" text-anchor="middle">drei Tears, getrennt töten</text></g>
+          <g class="s3"><circle cx="112" cy="66" r="17" fill="#5fd35a" fill-opacity=".7"/><circle cx="254" cy="62" r="17" fill="#5fd35a" fill-opacity=".7"/><circle cx="196" cy="188" r="17" fill="#5fd35a" fill-opacity=".7"/><text class="lblh" x="180" y="20" text-anchor="middle">eine Pfütze je Spieler</text></g>
+          <use href="#t-boss" x="180" y="112"/><use href="#t-tank" x="180" y="146"/><use href="#t-nah" x="212" y="104"/><use href="#t-nah" x="146" y="120"/>
+          <g class="geh3" style="--dx:-68px;--dy:4px"><use href="#t-schurke" x="180" y="62"/></g>
+          <use href="#t-fern" x="84" y="142"/><use href="#t-fern" x="290" y="138"/><use href="#t-fern" x="250" y="190"/><use href="#t-heil" x="126" y="190"/><use href="#t-heil" x="300" y="84"/>
+        </svg>
+        <div class="schritte"><p class="s1"><b>1</b>Alle 30 Sekunden bekommen drei Spieler den Buff. Wer ihn hat, hält 8 Meter Abstand.</p><p class="s2"><b>2</b>Nach 30 Sekunden, dann alle 40: drei Corrupted Tears. Getrennt töten.</p><p class="s3"><b>3</b>Zu viele Stapel? Allein in eine Pfütze, dann sofort zurück an den Boss.</p></div>
+        </figure></div>
+        <div><p class="block-t">Merk dir drei Dinge</p>
+        <ul class="merk eng">
+          <li><div><b>Einer bleibt immer am Boss.</b><span>Geh nie gleichzeitig mit den anderen Nahkämpfern raus.</span></div></li>
+          <li><div><b>Buff halten, bei etwa 18 Stapeln löschen.</b><span>3 % Tempo je Stapel und freie Fähigkeiten. Der Schaden trifft dich und alle im Umkreis von 8 Metern.</span></div></li>
+          <li><div><b>Unter 30 %: nichts mehr löschen, alles zünden.</b><span>Cooldowns und Frostschutztrank gehören in diese Phase.</span></div></li>
+        </ul></div>
+      </div>
+      <div class="jobs erst"><div class="job nah"><h4>Dein Job als Schurke</h4><ul>
+        <li class="m">Verteilt euch rund um den Boss, nicht auf einem Haufen dahinter.</li>
+        <li class="m">Mit Buff: durchgehend Schaden machen, deine Fähigkeiten sollen dann nichts kosten.</li>
+        <li class="m">Tears vom Boss aus mittreffen. Markiertes Ziel zuerst.</li>
+        <li class="l">Nie zu zweit in dieselbe Pfütze. Eine reicht für einen Spieler.</li>
+      </ul></div></div>
+      <div class="jobs">
+        <div class="job tank"><h4>Tank</h4><ul><li class="m">Ein Tank reicht, der zweite spielt Schaden.</li><li class="m">Tears sofort einsammeln, sonst laufen sie zu den Heilern.</li><li class="m">Nach Hydraulic Press notfalls Heiltrank.</li></ul></div>
+        <div class="job heil"><h4>Heiler</h4><ul><li class="m">Zwei Heiler. Vor jeder Merciless Flood (alle 23 bis 32 Sekunden) alle voll heilen.</li><li class="m">Ansagen, wer Stapel löschen soll.</li></ul></div>
+        <div class="job fern"><h4>Fernkampf</h4><ul><li class="m">8 Meter Abstand zueinander.</li><li class="m">Mit Buff die teuersten Zauber, sie kosten nichts.</li></ul></div>
+      </div>
+      <p class="unsicher">DBM zählt in der Fassung vom 14.12. noch 4:00 bis zum Wutanfall. Seit dem Hotfix sind es 5:00. Ein Spieler meldet, dass der Buff bei Energie nicht wirkt.</p>
+    </div>
+  </article>
+
+  <article class="boss" id="dellynar">
+    <header><span class="nr">6</span><h3>Del'lynar Songwood</h3><span class="ort">Gefängnis · Tipp: als ersten der drei</span><span class="stufe" style="--sf:#5fd39a">leicht</span></header>
+    <div class="inhalt">
+      <p class="kurz">Ein Tanz mit zwei Gruppen. Er schießt eine Kugel auf den Tank, und <b>drei bis vier Spieler müssen sich in die Flugbahn stellen</b>. Nach jeder zweiten Kugel rennen alle an die gegenüberliegende Wand. Bei 10 % ist der Kampf praktisch gewonnen.</p>
+      <div class="toetet"><h4>Daran sterbt ihr</h4><p>Niemand fängt die <b>Arcane Orb</b> ab. Dann trifft sie den ganzen Raid einmal je übriger Ladung. In einem Versuch starben so acht Spieler auf einmal.</p></div>
+      <div class="oben">
+        <div><p class="block-t">So läuft es</p>
+        <figure class="bild" style="margin:0;--dur:15s" aria-label="Del'lynar: Gruppe steht zwischen Boss und Tank in der Flugbahn der Kugel, danach Abstand zu vier Bildern, dann rennen alle an die gegenüberliegende Wand">
+        <svg viewBox="0 0 360 230" role="img">
+          <rect width="360" height="230" fill="#221c38"/><rect x="14" y="30" width="332" height="186" rx="10" fill="#2d2650" stroke="#5a4f8f" stroke-width="2"/>
+          <g class="s1"><line x1="120" y1="122" x2="276" y2="122" stroke="#c9a6ff" stroke-width="3" stroke-dasharray="6 5"/><g class="kugel"><circle cx="136" cy="122" r="9" fill="#d9b8ff" stroke="#fff"/></g><use href="#t-boss" x="104" y="122"/><use href="#t-tank" x="284" y="122"/><use href="#t-schurke" x="180" y="122"/><use href="#t-nah" x="208" y="122"/><use href="#t-fern" x="236" y="122"/><use href="#t-heil" x="206" y="178"/><use href="#t-heil" x="240" y="178"/><use href="#t-fern" x="172" y="178"/><use href="#t-nah" x="138" y="178"/><use href="#t-tank" x="274" y="178"/><text class="lblh" x="208" y="100" text-anchor="middle">Gruppe 1 fängt ab</text><text class="lblh" x="206" y="204" text-anchor="middle">Gruppe 2 wartet</text></g>
+          <g class="s2"><circle cx="66" cy="72" r="32" fill="#ff6b5e" fill-opacity=".2" stroke="#ff6b5e"/><circle cx="294" cy="72" r="32" fill="#ff6b5e" fill-opacity=".2" stroke="#ff6b5e"/><circle cx="66" cy="176" r="32" fill="#ff6b5e" fill-opacity=".2" stroke="#ff6b5e"/><circle cx="294" cy="176" r="32" fill="#ff6b5e" fill-opacity=".2" stroke="#ff6b5e"/><circle cx="66" cy="72" r="8" fill="#b79cf0"/><circle cx="294" cy="72" r="8" fill="#b79cf0"/><circle cx="66" cy="176" r="8" fill="#b79cf0"/><circle cx="294" cy="176" r="8" fill="#b79cf0"/><use href="#t-boss" x="180" y="112"/><use href="#t-tank" x="180" y="80"/><use href="#t-schurke" x="160" y="140"/><use href="#t-nah" x="200" y="140"/><use href="#t-fern" x="150" y="170"/><use href="#t-fern" x="210" y="170"/><use href="#t-heil" x="180" y="180"/><text class="lblh" x="180" y="22" text-anchor="middle">8 Meter weg von jedem Bild</text></g>
+          <g class="s3"><rect x="14" y="30" width="214" height="186" rx="10" fill="#ff6b5e" fill-opacity=".2"/><use href="#t-boss" x="40" y="122"/><circle cx="40" cy="56" r="8" fill="#b79cf0"/><circle cx="40" cy="90" r="8" fill="#b79cf0"/><circle cx="40" cy="156" r="8" fill="#b79cf0"/><circle cx="40" cy="190" r="8" fill="#b79cf0"/><path d="M66 122h140m-14-10 14 10-14 10" stroke="#ff6b5e" stroke-width="4" fill="none"/><use href="#t-tank" x="322" y="62"/><use href="#t-schurke" x="322" y="92"/><use href="#t-nah" x="322" y="120"/><use href="#t-fern" x="322" y="148"/><use href="#t-heil" x="322" y="176"/><text class="lblh" x="282" y="22" text-anchor="middle">alle an diese Wand</text></g>
+        </svg>
+        <div class="schritte"><p class="s1"><b>1</b>Kugel: Gruppe 1 steht zwischen Boss und Tank. Die nächste nimmt Gruppe 2.</p><p class="s2"><b>2</b>Vier Bilder pulsieren 24 Sekunden. Bleib 8 Meter weg, angreifen bringt nichts.</p><p class="s3"><b>3</b>Nach der zweiten Kugel springt er an eine Wand. Alle an die Wand gegenüber.</p></div>
+        </figure></div>
+        <div><p class="block-t">Merk dir drei Dinge</p>
+        <ul class="merk eng">
+          <li><div><b>Nie zwei Kugeln hintereinander.</b><span>Nach dem Abfangen trifft dich die nächste 30 Sekunden lang mit 500 % mehr Schaden.</span></div></li>
+          <li><div><b>Nach Kugel zwei: zur Mitte, dann rennen.</b><span>Erst schauen, an welcher Wand er landet, dann gemeinsam gegenüber hin.</span></div></li>
+          <li><div><b>Rune auf dir? Raus aus der Gruppe.</b><span>Runic Tempest schadet 12 Sekunden lang allen im Umkreis von 5 Metern.</span></div></li>
+        </ul></div>
+      </div>
+      <div class="jobs erst"><div class="job nah"><h4>Dein Job als Schurke</h4><ul>
+        <li class="m">Vor dem Pull klären: <b>Bist du Gruppe 1 oder 2?</b> Nur bei deiner Gruppe in die Flugbahn.</li>
+        <li class="m">Zwischen Boss und Tank stellen, sobald er die Kugel zaubert (3,5 Sekunden).</li>
+        <li class="m">Wenn die Bilder nach dem Sprung zurückkommen, gemeinsam wieder in die Mitte.</li>
+        <li class="l">Nicht in den Manapfützen stehen, die er beim Sprung hinterlässt. Sie liegen 6 Sekunden.</li>
+      </ul></div></div>
+      <div class="jobs">
+        <div class="job tank"><h4>Tank</h4><ul><li class="m">Zwei Tanks: nach jeder Kugel abspotten.</li><li class="m">Ein paar Schritte hinter den Abfangenden stehen, damit sie vor dir Platz haben.</li></ul></div>
+        <div class="job heil"><h4>Heiler</h4><ul><li class="m">Zwei Heiler, je Gruppe einer.</li><li class="m"><b>Kurz vor 10 % alle voll heilen.</b> Time Stop betäubt den ganzen Raid 12 Sekunden, auch euch.</li></ul></div>
+        <div class="job fern"><h4>Fernkampf</h4><ul><li class="m">Auch du fängst mit ab, wenn deine Gruppe dran ist.</li><li class="m">8 Meter Abstand zu den Bildern.</li></ul></div>
+      </div>
+      <p class="unsicher">Ein Guide kommt mit einem Tank aus, der je Kugelpaar einen Cooldown zündet. Für den ersten Versuch sind zwei Tanks sicherer.</p>
+    </div>
+  </article>
+
+  <article class="boss" id="ravus">
+    <header><span class="nr">7</span><h3>Ravus und Darlissa</h3><span class="ort">Gefängnis</span><span class="stufe" style="--sf:#f0c060">mittel</span></header>
+    <div class="inhalt">
+      <p class="kurz">Zwei Dämonen mit <b>einem gemeinsamen Lebensbalken</b>. Haltet sie mehr als 30 Meter auseinander, tragt Bomben an den Rand und stoppt verzauberte Mitspieler, bevor sie beim Boss ankommen. Seit dem 16.12. haben beide 40 % weniger Leben.</p>
+      <div class="toetet"><h4>Daran sterbt ihr</h4><p>Ein verzauberter Spieler kommt näher als <b>15 Meter</b> an den Boss: Er stirbt sofort. Oder ein Tank fällt, dann tötet <b>Ravish</b> den Nächsten mit einem Schlag.</p></div>
+      <div class="oben">
+        <div><p class="block-t">So läuft es</p>
+        <figure class="bild" style="margin:0;--dur:15s" aria-label="Ravus und Darlissa: zwei Bosse weit auseinander, Bombenträger läuft an den Rand, verzauberter Spieler wird unterwegs betäubt">
+        <svg viewBox="0 0 360 230" role="img">
+          <rect width="360" height="230" fill="#351a2c"/><rect x="12" y="28" width="336" height="190" rx="10" fill="#48243c" stroke="#8a4a72" stroke-width="2"/>
+          <use href="#t-boss" x="74" y="92"/><use href="#t-tank" x="74" y="60"/><use href="#t-boss" x="290" y="92"/><use href="#t-tank" x="290" y="60"/>
+          <text class="lblh" x="74" y="20" text-anchor="middle">Ravus</text><text class="lblh" x="290" y="20" text-anchor="middle">Darlissa</text>
+          <use href="#t-nah" x="104" y="100"/><use href="#t-fern" x="112" y="132"/><use href="#t-fern" x="140" y="118"/><use href="#t-heil" x="128" y="158"/><use href="#t-heil" x="152" y="146"/>
+          <g class="s1"><path d="M100 78h164m-10-7 10 7-10 7M110 71l-10 7 10 7" stroke="#ffd7a0" stroke-width="2.5" fill="none"/><text class="lblh" x="182" y="68" text-anchor="middle">mehr als 30 Meter</text></g>
+          <g class="s2"><circle cx="40" cy="194" r="22" fill="#a040c0" fill-opacity=".55"/><text class="lblh" x="104" y="206" text-anchor="middle">Pfütze am Rand</text></g>
+          <g class="s3"><circle cx="290" cy="92" r="52" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-dasharray="5 4"/><text class="lblh" x="290" y="162" text-anchor="middle">15 Meter = tot</text><circle class="puls" cx="216" cy="98" r="14" fill="none" stroke="#ffe36b" stroke-width="2.5"/><circle class="puls" cx="186" cy="126" r="14" fill="none" stroke="#ffe36b" stroke-width="2.5"/><text class="lblh" x="206" y="156" text-anchor="middle">betäuben</text></g>
+          <g class="bombe" style="--dx:-52px;--dy:70px"><use href="#t-schurke" x="92" y="124"/></g>
+          <g class="geh3" style="--dx:186px;--dy:-42px"><use href="#t-heil" x="30" y="140"/></g><g class="geh3" style="--dx:-146px;--dy:-24px"><use href="#t-fern" x="332" y="150"/></g>
+        </svg>
+        <div class="schritte"><p class="s1"><b>1</b>Zwei Tanks, zwei Seiten. Der Raid steht bei einem Boss, der Schaden zählt für beide.</p><p class="s2"><b>2</b>Alle 30 Sekunden zwei Bomben. 6 Sekunden Zeit: an den Rand, dann zurück.</p><p class="s3"><b>3</b>Alle 40 Sekunden läuft je Boss der am weitesten Entfernte verzaubert los. Stoppen!</p></div>
+        </figure></div>
+        <div><p class="block-t">Merk dir drei Dinge</p>
+        <ul class="merk eng">
+          <li><div><b>Bombe? Sofort an den Rand.</b><span>Sie explodiert nach 6 Sekunden im Umkreis von 15 Metern und lässt eine Pfütze liegen. Hinten anfangen, dann nach vorn rücken.</span></div></li>
+          <li><div><b>Verzauberte betäuben und verlangsamen.</b><span>Bei halbem Leben sind sie wieder frei. Erste Runde nach 20 Sekunden, dann alle 40.</span></div></li>
+          <li><div><b>Den Verzauberten selbst aussuchen.</b><span>Jeder Boss nimmt den, der von ihm am weitesten weg steht. Stellt an beide Enden des Raums bewusst jemanden, etwa Heiler und Hexer. Sonst trifft es den Tank.</span></div></li>
+        </ul></div>
+      </div>
+      <div class="jobs erst"><div class="job nah"><h4>Dein Job als Schurke</h4><ul>
+        <li class="m">Du bist wichtig beim Stoppen: <b>Nierenhieb (Kidney Shot)</b> für jede Verzauberung aufheben, Verkrüppelndes Gift bremst zusätzlich.</li>
+        <li class="m">Steh auf der Seite, die zum anderen Boss zeigt. Ganz außen steht nur der eingeteilte Spieler.</li>
+        <li class="m">Verzauberte nur bis 50 % Leben schlagen, dann sofort aufhören.</li>
+        <li class="l">Keine Blutungen und möglichst kein Deadly Poison auf Mitspieler: Schaden über Zeit läuft weiter, wenn sie wieder frei sind.</li>
+      </ul></div></div>
+      <div class="jobs">
+        <div class="job tank"><h4>Tank</h4><ul><li class="m">Je Boss ein Tank, immer mehr als 30 Meter Abstand.</li><li class="m">Ravish alle 13 Sekunden mit rund 6.000 bis 6.600 Schaden: Cooldowns früh nutzen.</li></ul></div>
+        <div class="job heil"><h4>Heiler</h4><ul><li class="m">Drei Heiler machen es deutlich leichter.</li><li class="m">Passion Nova trifft alle im Umkreis von 30 Metern mit rund 2.000 Schattenschaden, etwa alle 20 Sekunden.</li></ul></div>
+        <div class="job fern"><h4>Fernkampf</h4><ul><li class="m">Jäger: Frostfalle dorthin, wo sich die Laufwege kreuzen.</li><li class="m">Nach jeder Bombe neu prüfen, wer am weitesten weg steht.</li></ul></div>
+      </div>
+      <p class="unsicher">Sieben Verzauberte bei einem Boss sollen einen Wutanfall auslösen. In den Logs kam das noch nicht vor.</p>
+    </div>
+  </article>
+
+  <article class="boss" id="sonya">
+    <header><span class="nr">8</span><h3>Sonya Darkhallow</h3><span class="ort">Gefängnis, unterste Ebene</span><span class="stufe" style="--sf:#ff6b5e">schwer</span></header>
+    <div class="inhalt">
+      <p class="kurz">Der schwerste der vier. Dreimal wird es dunkel, dann lauft ihr <b>gemeinsam am Außenring von Markierung zu Markierung</b>. Am Ende beschwört sie den Avatar of Vengeance: Der muss in etwa einer Minute sterben.</p>
+      <div class="toetet"><h4>Daran sterbt ihr</h4><p>Der <b>Avatar</b> lebt zu lange. Vor dem ersten geloggten Kill endeten alle 48 Wipes bei 19 bis 23 % ihres Lebens. <b>Hebt alle Cooldowns für ihn auf.</b></p></div>
+      <div class="oben">
+        <div><p class="block-t">So läuft es</p>
+        <figure class="bild" style="margin:0;--dur:16s" aria-label="Sonya Darkhallow: verteilt stehen, in der Dunkelphase gemeinsam am Außenring von Stern zu Mond zu Kreuz, zum Schluss alle auf den Avatar">
+        <svg viewBox="0 0 360 230" role="img">
+          <rect width="360" height="230" fill="#14121f"/><circle cx="180" cy="120" r="102" fill="#25203a" stroke="#5a4f8f" stroke-width="3"/>
+          <g class="s1"><use href="#t-boss" x="180" y="54"/><use href="#t-tank" x="180" y="28"/><use href="#t-tank" x="148" y="62"/><use href="#t-schurke" x="172" y="84"/><use href="#t-nah" x="206" y="78"/><use href="#t-fern" x="112" y="126"/><use href="#t-fern" x="248" y="126"/><use href="#t-fern" x="180" y="160"/><use href="#t-heil" x="130" y="180"/><use href="#t-heil" x="236" y="182"/><text class="lblh" x="62" y="22" text-anchor="middle">locker verteilt</text></g>
+          <g class="s2"><circle cx="180" cy="120" r="102" fill="#000" fill-opacity=".45"/><circle cx="96" cy="154" r="24" fill="#a06be0" fill-opacity=".5"/><use href="#stern" x="96" y="154" fill="#ffe36b"/><circle cx="104" cy="74" r="3" fill="#fff"/><circle cx="114" cy="66" r="9" fill="none" stroke="#cfe0ff" stroke-width="3"/><path d="M188 34l14 14m0-14-14 14" stroke="#ff6b5e" stroke-width="4"/><path d="M94 124c0-18 4-30 12-42m-12 6 13-7 4 14M130 52c14-9 28-13 46-12m-10-9 11 9-10 9" stroke="#5fd39a" stroke-width="3" fill="none"/><g class="lauf"><use href="#t-schurke" x="88" y="150"/><use href="#t-tank" x="104" y="146"/><use href="#t-heil" x="96" y="164"/></g><text class="lblh" x="62" y="22" text-anchor="middle">Stern, Mond, Kreuz</text></g>
+          <g class="s3"><use href="#t-boss" x="146" y="104"/><use href="#t-tank" x="116" y="92"/><circle class="puls" cx="208" cy="112" r="24" fill="none" stroke="#ffe36b" stroke-width="2.5"/><circle cx="208" cy="112" r="17" fill="#7a3fd0" stroke="#e6d4ff" stroke-width="2"/><text x="208" y="116" text-anchor="middle" style="font:700 8px system-ui;fill:#fff">AVATAR</text><use href="#t-tank" x="240" y="96"/><use href="#t-schurke" x="196" y="142"/><use href="#t-nah" x="218" y="144"/><use href="#t-fern" x="150" y="176"/><use href="#t-fern" x="190" y="186"/><use href="#t-fern" x="232" y="178"/><use href="#t-heil" x="116" y="156"/><use href="#t-heil" x="262" y="148"/><text class="lblh" x="62" y="22" text-anchor="middle">alle auf den Avatar</text></g>
+        </svg>
+        <div class="schritte"><p class="s1"><b>1</b>Normale Phase: locker verteilt. Nach jedem Shadow Strike spottet der andere Tank.</p><p class="s2"><b>2</b>Dunkelheit: alle eng am Außenring. Springt sie herein, sofort zur nächsten Markierung.</p><p class="s3"><b>3</b>Avatar da: sofort wechseln, alles zünden. Sonya nimmt so lange 99 % weniger Schaden.</p></div>
+        </figure></div>
+        <div><p class="block-t">Merk dir drei Dinge</p>
+        <ul class="merk eng">
+          <li><div><b>Dunkel: zusammen, dann weiter.</b><span>Dreimal hintereinander springt sie in die Gruppe. Wer stehen bleibt, stirbt an Shadow Barrage.</span></div></li>
+          <li><div><b>Pfützen bleiben bis zum Ende liegen.</b><span>Jede Dunkelphase braucht ein neues, sauberes Stück vom Ring.</span></div></li>
+          <li><div><b>Cooldowns für den Avatar sparen.</b><span>Er erscheint bei 20 bis 25 % Leben. Danach Sonya in Ruhe zu Ende spielen.</span></div></li>
+        </ul></div>
+      </div>
+      <div class="jobs erst"><div class="job nah"><h4>Dein Job als Schurke</h4><ul>
+        <li class="m"><b>Teleportiert sie sich weg</b> (etwa alle 70 Sekunden), folgt sofort Fan of Knives. Kurz warten, dann erst hinterher.</li>
+        <li class="m"><b>Strahl der Eulenstatue auf dir:</b> 15 Sekunden lang weg von den anderen laufen und die Sichtlinie brechen.</li>
+        <li class="m"><b>Avatar:</b> sofort drauf und mit den anderen abwechselnd betäuben. Das nimmt Druck vom Tank.</li>
+        <li class="m">Alle großen Cooldowns und der Trank kommen erst beim Avatar.</li>
+        <li class="l">Nicht an Säulen und Wänden entlanglaufen. Dort verstecken sich Fallen, die dich und deine Nachbarn 6 Sekunden festhalten.</li>
+        <li class="l">Die Geister nicht angreifen. Sie sind unverwundbar und verschwinden mit dem Avatar.</li>
+      </ul></div></div>
+      <div class="jobs">
+        <div class="job tank"><h4>Tank</h4><ul><li class="m">Shadow Strike nimmt 95 % Rüstung für 14 Sekunden: sofort abspotten.</li><li class="m">Beim Avatar: Zweiter Tank nimmt ihn und stellt ihn neben Sonya.</li></ul></div>
+        <div class="job heil"><h4>Heiler</h4><ul><li class="m">Fan of Knives blutet 15 Sekunden nach: alle hochheilen.</li><li class="m">Cooldowns für die Avatar-Minute. Die Schattenkugeln werden immer mehr.</li></ul></div>
+        <div class="job fern"><h4>Fernkampf</h4><ul><li class="m">Weit verteilt stehen, zu euch teleportiert sie sich am liebsten.</li><li class="m">Beim Avatar sofort Ziel wechseln.</li></ul></div>
+      </div>
+      <details class="mehr"><summary>Zeiten aus dem ersten geloggten Kill (5:01) und was noch offen ist</summary>
+        <ol><li>0:15 Shadow Strike, danach alle 20 bis 25 Sekunden.</li><li>0:20 erster Teleport mit Fan of Knives. Seit dem Hotfix kommt er 5 Sekunden später.</li><li>0:40, 1:50 und 2:50 Dunkelheit, darin je dreimal Shadow Barrage.</li><li>1:15 erster Eulenstrahl, dann alle 25 bis 35 Sekunden.</li><li>3:20 Avatar, 4:20 Avatar tot, 5:01 Kill.</li></ol>
+        <p class="unsicher">Method nennt die Dunkelheit bei 75, 50 und 25 % Leben, die Logs zeigen eher feste Abstände von 60 bis 80 Sekunden. Beim Tank sagt Method „nah an die Wand“, Umbral Market „weg von der Wand“. Das entscheidet der Raidlead.</p>
+        <p>Wiederbeleben klappt im Raum oft nicht. Nach einem Wipe aus dem Raum gehen, dort wiederbeleben und buffen.</p>
+        <p>Nach dem Sieg: Wer Sonyas Leiche wiederbelebt, öffnet den Weg zum versteckten neunten Boss Umbrinoth.</p>
+      </details>
+    </div>
+  </article>
+  <p class="unsicher">DBM hat für die drei Gefängnisbosse in der Fassung vom 16.12. noch keine Warnungen. Einer sollte Kugeln, Verzauberungen und Dunkelphasen ansagen.</p>
 </section>
 
 <section id="vorher">
   <h2>Vorher einpacken</h2>
   <ul class="check">
-    <li><b>Verlangsamung für Khalith:</b> Schurken nehmen Verkrüppelndes Gift (Crippling Poison) mit, Krieger Kniesehne. Am besten zwei Leute einteilen.</li>
-    <li><b>Große Frostschutztränke</b> für Chillhowl und Well of Sorrow.</li>
+    <li><b>Große Schattenschutztränke</b> für Sonya, Ravus und Darlissa. Fast ihr ganzer Schaden ist Schatten.</li>
+    <li><b>Große Frostschutztränke</b> für Well of Sorrow und Chillhowl.</li>
+    <li><b>Arkanschutz</b> für Del'lynar, falls vorhanden: Alle seine Zauber sind Arkan.</li>
+    <li><b>Verkrüppelndes Gift (Crippling Poison)</b> für verzauberte Mitspieler und für Khalith.</li>
+    <li><b>Goblin-Sprengladungen (Sapper Charges)</b> für den Avatar bei Sonya, wenn du Ingenieur bist.</li>
     <li><b>Große Naturschutztränke</b> für Khalith und Arrax.</li>
     <li><b>Weltbuffs:</b> Sie fallen beim Betreten des Raids ab.</li>
   </ul>
 </section>
 
 <section id="bosse">
-  <h2>Die fünf Bosse</h2>
+  <h2>Die ersten vier, kurz</h2>
 
   <article class="boss" id="chillhowl">
     <header><span class="nr">1</span><h3>Chillhowl</h3><span class="ort">Eingang Winterspring</span></header>
@@ -106,24 +311,8 @@
     </div>
   </article>
 
-  <article class="boss" id="well">
-    <header><span class="nr">4</span><h3>Well of Sorrow</h3><span class="ort">Eingang Mount Hyjal</span></header>
-    <div class="inhalt">
-      <div class="toetet"><h4>Die häufigste Todesursache</h4><p>Steht niemand im Nahkampf, trifft <b>Violent Swell</b> alle mit rund 937 Frostschaden, etwa viermal pro Sekunde. Sprecht euch ab, wer drin bleibt.</p></div>
-      <div class="job nah"><h4>Dein Job</h4><ul>
-        <li class="m">Verteilt euch locker um den Boss, mit 5 Metern Abstand.</li>
-        <li class="m"><b>Power Overwhelming</b> trifft alle 30 Sekunden drei Spieler. Es gibt 3 % Tempo je Stapel, schadet aber dir und allen im Umkreis von 8 Metern. Halte so viel Abstand.</li>
-        <li class="m"><b>Bei etwa 18 Stapeln</b> in eine grüne Pfütze treten. Eine Pfütze reicht für genau einen Spieler, danach bist du 30 Sekunden immun.</li>
-        <li class="m"><b>Corrupted Tears:</b> Drei Adds nach 30 Sekunden, dann alle 40 Sekunden. Totenkopf zuerst und getrennt töten, damit die Pfützen nicht verschmelzen.</li>
-        <li class="m"><b>Unter 30 %</b> alles zünden. Nach 4 Minuten wird er wütend.</li>
-        <li class="l">Nicht hinter dem Boss oder den Säulen im Becken stehen.</li>
-      </ul></div>
-      <p class="unsicher">Ob deine Angriffe mit Power Overwhelming keine Energie kosten, ist strittig: Ein Guide sagt ja, ein Spieler meldet nein. Auch der Punkt, ab dem man die Stapel behält, schwankt zwischen 30 % und 20 %.</p>
-    </div>
-  </article>
-
   <article class="boss" id="amethrax">
-    <header><span class="nr">5</span><h3>Amethrax</h3><span class="ort">Kristallhöhle</span></header>
+    <header><span class="nr">4</span><h3>Amethrax</h3><span class="ort">Kristallhöhle</span></header>
     <div class="inhalt">
       <div class="job nah"><h4>Dein Job</h4><ul>
         <li class="m">Steh hinter ihm, Richtung Raummitte. <b>Crystal Breaker</b> trifft dreimal nach vorn mit rund 7.800 Schaden, das hält nur der Tank aus.</li>
@@ -143,8 +332,10 @@
   <div class="wrap">
     <p><b>Woher das stammt</b></p>
     <ul>
-      <li>Guides, gelesen am 15.12.2026: <a href="https://outputlag.com/guides/wow-forever-barrow-deeps-raid-guide/" target="_blank" rel="noopener">outputlag.com</a>, <a href="https://bytetavern.com/wow-forever-barrow-deeps-raid-guide/" target="_blank" rel="noopener">bytetavern.com</a>, <a href="https://buyboost.com/news/wow-forever/wow-forever-barrow-deeps-raid-guide" target="_blank" rel="noopener">buyboost.com</a>, <a href="https://raiddex.com/en/wow-forever/guides/barrow-deeps" target="_blank" rel="noopener">raiddex.com</a>, <a href="https://conquestcapped.com/guides/wow-forever/khalith-the-dreadspinner/" target="_blank" rel="noopener">conquestcapped.com (Khalith)</a>.</li>
-      <li>Wipe-Zahlen und Zeiten am Well: <a href="https://talentsforever.com/raids/barrow-deeps" target="_blank" rel="noopener">talentsforever.com</a>, Logs vom 11. bis 14.12.2026.</li>
+      <li>Die letzten vier, gelesen am 18.12.2026: Method (<a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps/well-of-sorrow" target="_blank" rel="noopener">Well</a>, <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps/dellynar-songwood" target="_blank" rel="noopener">Del'lynar</a>, <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow" target="_blank" rel="noopener">Sonya</a>), Umbral Market mit Logs (<a href="https://umbralmarket.com/forever/guides/barrow-deeps/dellynar-songwood" target="_blank" rel="noopener">Del'lynar</a>, <a href="https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa" target="_blank" rel="noopener">Ravus und Darlissa</a>, <a href="https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow" target="_blank" rel="noopener">Sonya</a>), <a href="https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/" target="_blank" rel="noopener">Kami Labs</a>.</li>
+      <li>Hotfixes vom 16.12.2026: <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026" target="_blank" rel="noopener">Blizzard</a>, Werte je Boss über <a href="https://wowhandbook.com/raids/barrow-deeps/" target="_blank" rel="noopener">wowhandbook.com</a>.</li>
+      <li>Die ersten vier, gelesen am 15.12.2026: <a href="https://outputlag.com/guides/wow-forever-barrow-deeps-raid-guide/" target="_blank" rel="noopener">outputlag.com</a>, <a href="https://bytetavern.com/wow-forever-barrow-deeps-raid-guide/" target="_blank" rel="noopener">bytetavern.com</a>, <a href="https://buyboost.com/news/wow-forever/wow-forever-barrow-deeps-raid-guide" target="_blank" rel="noopener">buyboost.com</a>, <a href="https://raiddex.com/en/wow-forever/guides/barrow-deeps" target="_blank" rel="noopener">raiddex.com</a>, <a href="https://conquestcapped.com/guides/wow-forever/khalith-the-dreadspinner/" target="_blank" rel="noopener">conquestcapped.com (Khalith)</a>.</li>
+      <li>Zeiten am Well: <a href="https://talentsforever.com/raids/barrow-deeps" target="_blank" rel="noopener">talentsforever.com</a>, Logs vom 11. bis 14.12.2026.</li>
       <li>Hotfixes: <a href="https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356" target="_blank" rel="noopener">Blizzard, Raid-Anpassungen vom 10.12.2026</a>. Seitdem machen Gegner dort 25 % weniger Nahkampfschaden, ältere Guides nennen teils höhere Werte.</li>
     </ul>
     <p>Zahlen können sich mit Hotfixes ändern. Wo Quellen sich widersprechen, steht es beim Boss unter „Offen“.</p>
